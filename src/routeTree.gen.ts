@@ -10,33 +10,91 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AterbudRouteImport } from './routes/aterbud'
+import { Route as BokaRouteImport } from './routes/boka'
+import { Route as ErbjudTidRouteImport } from './routes/erbjud-tid'
+import { Route as KontrollerRouteImport } from './routes/kontroller'
+import { Route as ReglerRouteImport } from './routes/regler'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AterbudRoute = AterbudRouteImport.update({
+  id: '/aterbud',
+  path: '/aterbud',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BokaRoute = BokaRouteImport.update({
+  id: '/boka',
+  path: '/boka',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ErbjudTidRoute = ErbjudTidRouteImport.update({
+  id: '/erbjud-tid',
+  path: '/erbjud-tid',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const KontrollerRoute = KontrollerRouteImport.update({
+  id: '/kontroller',
+  path: '/kontroller',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ReglerRoute = ReglerRouteImport.update({
+  id: '/regler',
+  path: '/regler',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/aterbud': typeof AterbudRoute
+  '/boka': typeof BokaRoute
+  '/erbjud-tid': typeof ErbjudTidRoute
+  '/kontroller': typeof KontrollerRoute
+  '/regler': typeof ReglerRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/aterbud': typeof AterbudRoute
+  '/boka': typeof BokaRoute
+  '/erbjud-tid': typeof ErbjudTidRoute
+  '/kontroller': typeof KontrollerRoute
+  '/regler': typeof ReglerRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/aterbud': typeof AterbudRoute
+  '/boka': typeof BokaRoute
+  '/erbjud-tid': typeof ErbjudTidRoute
+  '/kontroller': typeof KontrollerRoute
+  '/regler': typeof ReglerRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    '/' | '/aterbud' | '/boka' | '/erbjud-tid' | '/kontroller' | '/regler'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to: '/' | '/aterbud' | '/boka' | '/erbjud-tid' | '/kontroller' | '/regler'
+  id:
+    | '__root__'
+    | '/'
+    | '/aterbud'
+    | '/boka'
+    | '/erbjud-tid'
+    | '/kontroller'
+    | '/regler'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AterbudRoute: typeof AterbudRoute
+  BokaRoute: typeof BokaRoute
+  ErbjudTidRoute: typeof ErbjudTidRoute
+  KontrollerRoute: typeof KontrollerRoute
+  ReglerRoute: typeof ReglerRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +106,51 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/aterbud': {
+      id: '/aterbud'
+      path: '/aterbud'
+      fullPath: '/aterbud'
+      preLoaderRoute: typeof AterbudRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/boka': {
+      id: '/boka'
+      path: '/boka'
+      fullPath: '/boka'
+      preLoaderRoute: typeof BokaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/erbjud-tid': {
+      id: '/erbjud-tid'
+      path: '/erbjud-tid'
+      fullPath: '/erbjud-tid'
+      preLoaderRoute: typeof ErbjudTidRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/kontroller': {
+      id: '/kontroller'
+      path: '/kontroller'
+      fullPath: '/kontroller'
+      preLoaderRoute: typeof KontrollerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/regler': {
+      id: '/regler'
+      path: '/regler'
+      fullPath: '/regler'
+      preLoaderRoute: typeof ReglerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AterbudRoute: AterbudRoute,
+  BokaRoute: BokaRoute,
+  ErbjudTidRoute: ErbjudTidRoute,
+  KontrollerRoute: KontrollerRoute,
+  ReglerRoute: ReglerRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

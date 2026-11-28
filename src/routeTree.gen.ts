@@ -10,91 +10,91 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as AterbudRouteImport } from './routes/aterbud'
-import { Route as BokaRouteImport } from './routes/boka'
-import { Route as ErbjudTidRouteImport } from './routes/erbjud-tid'
-import { Route as KontrollerRouteImport } from './routes/kontroller'
-import { Route as ReglerRouteImport } from './routes/regler'
+import { Route as AssistentRouteImport } from './routes/assistent'
+import { Route as BokningRouteImport } from './routes/bokning'
+import { Route as FeedbackRouteImport } from './routes/feedback'
+import { Route as ProfilerRouteImport } from './routes/profiler'
+import { Route as ProgramRouteImport } from './routes/program'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AterbudRoute = AterbudRouteImport.update({
-  id: '/aterbud',
-  path: '/aterbud',
+const AssistentRoute = AssistentRouteImport.update({
+  id: '/assistent',
+  path: '/assistent',
   getParentRoute: () => rootRouteImport,
 } as any)
-const BokaRoute = BokaRouteImport.update({
-  id: '/boka',
-  path: '/boka',
+const BokningRoute = BokningRouteImport.update({
+  id: '/bokning',
+  path: '/bokning',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ErbjudTidRoute = ErbjudTidRouteImport.update({
-  id: '/erbjud-tid',
-  path: '/erbjud-tid',
+const FeedbackRoute = FeedbackRouteImport.update({
+  id: '/feedback',
+  path: '/feedback',
   getParentRoute: () => rootRouteImport,
 } as any)
-const KontrollerRoute = KontrollerRouteImport.update({
-  id: '/kontroller',
-  path: '/kontroller',
+const ProfilerRoute = ProfilerRouteImport.update({
+  id: '/profiler',
+  path: '/profiler',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ReglerRoute = ReglerRouteImport.update({
-  id: '/regler',
-  path: '/regler',
+const ProgramRoute = ProgramRouteImport.update({
+  id: '/program',
+  path: '/program',
   getParentRoute: () => rootRouteImport,
 } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/aterbud': typeof AterbudRoute
-  '/boka': typeof BokaRoute
-  '/erbjud-tid': typeof ErbjudTidRoute
-  '/kontroller': typeof KontrollerRoute
-  '/regler': typeof ReglerRoute
+  '/assistent': typeof AssistentRoute
+  '/bokning': typeof BokningRoute
+  '/feedback': typeof FeedbackRoute
+  '/profiler': typeof ProfilerRoute
+  '/program': typeof ProgramRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/aterbud': typeof AterbudRoute
-  '/boka': typeof BokaRoute
-  '/erbjud-tid': typeof ErbjudTidRoute
-  '/kontroller': typeof KontrollerRoute
-  '/regler': typeof ReglerRoute
+  '/assistent': typeof AssistentRoute
+  '/bokning': typeof BokningRoute
+  '/feedback': typeof FeedbackRoute
+  '/profiler': typeof ProfilerRoute
+  '/program': typeof ProgramRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/aterbud': typeof AterbudRoute
-  '/boka': typeof BokaRoute
-  '/erbjud-tid': typeof ErbjudTidRoute
-  '/kontroller': typeof KontrollerRoute
-  '/regler': typeof ReglerRoute
+  '/assistent': typeof AssistentRoute
+  '/bokning': typeof BokningRoute
+  '/feedback': typeof FeedbackRoute
+  '/profiler': typeof ProfilerRoute
+  '/program': typeof ProgramRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    '/' | '/aterbud' | '/boka' | '/erbjud-tid' | '/kontroller' | '/regler'
+    '/' | '/assistent' | '/bokning' | '/feedback' | '/profiler' | '/program'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/aterbud' | '/boka' | '/erbjud-tid' | '/kontroller' | '/regler'
+  to: '/' | '/assistent' | '/bokning' | '/feedback' | '/profiler' | '/program'
   id:
     | '__root__'
     | '/'
-    | '/aterbud'
-    | '/boka'
-    | '/erbjud-tid'
-    | '/kontroller'
-    | '/regler'
+    | '/assistent'
+    | '/bokning'
+    | '/feedback'
+    | '/profiler'
+    | '/program'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  AterbudRoute: typeof AterbudRoute
-  BokaRoute: typeof BokaRoute
-  ErbjudTidRoute: typeof ErbjudTidRoute
-  KontrollerRoute: typeof KontrollerRoute
-  ReglerRoute: typeof ReglerRoute
+  AssistentRoute: typeof AssistentRoute
+  BokningRoute: typeof BokningRoute
+  FeedbackRoute: typeof FeedbackRoute
+  ProfilerRoute: typeof ProfilerRoute
+  ProgramRoute: typeof ProgramRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -106,39 +106,39 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/aterbud': {
-      id: '/aterbud'
-      path: '/aterbud'
-      fullPath: '/aterbud'
-      preLoaderRoute: typeof AterbudRouteImport
+    '/assistent': {
+      id: '/assistent'
+      path: '/assistent'
+      fullPath: '/assistent'
+      preLoaderRoute: typeof AssistentRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/boka': {
-      id: '/boka'
-      path: '/boka'
-      fullPath: '/boka'
-      preLoaderRoute: typeof BokaRouteImport
+    '/bokning': {
+      id: '/bokning'
+      path: '/bokning'
+      fullPath: '/bokning'
+      preLoaderRoute: typeof BokningRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/erbjud-tid': {
-      id: '/erbjud-tid'
-      path: '/erbjud-tid'
-      fullPath: '/erbjud-tid'
-      preLoaderRoute: typeof ErbjudTidRouteImport
+    '/feedback': {
+      id: '/feedback'
+      path: '/feedback'
+      fullPath: '/feedback'
+      preLoaderRoute: typeof FeedbackRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/kontroller': {
-      id: '/kontroller'
-      path: '/kontroller'
-      fullPath: '/kontroller'
-      preLoaderRoute: typeof KontrollerRouteImport
+    '/profiler': {
+      id: '/profiler'
+      path: '/profiler'
+      fullPath: '/profiler'
+      preLoaderRoute: typeof ProfilerRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/regler': {
-      id: '/regler'
-      path: '/regler'
-      fullPath: '/regler'
-      preLoaderRoute: typeof ReglerRouteImport
+    '/program': {
+      id: '/program'
+      path: '/program'
+      fullPath: '/program'
+      preLoaderRoute: typeof ProgramRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -146,11 +146,11 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  AterbudRoute: AterbudRoute,
-  BokaRoute: BokaRoute,
-  ErbjudTidRoute: ErbjudTidRoute,
-  KontrollerRoute: KontrollerRoute,
-  ReglerRoute: ReglerRoute,
+  AssistentRoute: AssistentRoute,
+  BokningRoute: BokningRoute,
+  FeedbackRoute: FeedbackRoute,
+  ProfilerRoute: ProfilerRoute,
+  ProgramRoute: ProgramRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

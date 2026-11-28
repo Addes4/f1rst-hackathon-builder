@@ -12,15 +12,15 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
-import { KontaktbankenProvider } from "../lib/kontaktbanken-store";
+import { MentorProvider } from "../lib/mentor-store";
 
 const NAV_ITEMS = [
-  { to: "/", label: "Fördelning" },
-  { to: "/kontroller", label: "Kontroller" },
-  { to: "/aterbud", label: "Återbud" },
-  { to: "/erbjud-tid", label: "Erbjud tid" },
-  { to: "/boka", label: "Boka" },
-  { to: "/regler", label: "Regler" },
+  { to: "/", label: "AI-matchning" },
+  { to: "/profiler", label: "Profiler" },
+  { to: "/program", label: "Program" },
+  { to: "/assistent", label: "Samtalsassistent" },
+  { to: "/feedback", label: "Feedback" },
+  { to: "/bokning", label: "Bokning" },
 ] as const;
 
 function NotFoundComponent() {
@@ -88,17 +88,17 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Kontaktbanken" },
+      { title: "F1RST Mentor – AI-baserat mentorskapsprogram" },
       {
         name: "description",
         content:
-          "Kontaktbanken ger unga utan kontakter i arbetslivet tillgång till medarbetares tid med tydliga regler och trygghet för minderåriga.",
+          "AI-driven mentorskapsplattform för F1RST med anonym matchning, personliga mentorskapsprogram, samtalsassistent och smart bokning.",
       },
-      { property: "og:title", content: "Kontaktbanken" },
+      { property: "og:title", content: "F1RST Mentor – AI-baserat mentorskapsprogram" },
       {
         property: "og:description",
         content:
-          "Kontaktbanken ger unga utan kontakter i arbetslivet tillgång till medarbetares tid med tydliga regler och trygghet för minderåriga.",
+          "AI-driven mentorskapsplattform för F1RST med anonym matchning, personliga mentorskapsprogram, samtalsassistent och smart bokning.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -142,7 +142,7 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      <KontaktbankenProvider>
+      <MentorProvider>
         <div className="min-h-screen bg-background text-foreground">
           <a href="#huvudinnehall" className="skip-link">
             Hoppa till huvudinnehåll
@@ -153,8 +153,8 @@ function RootComponent() {
                 to="/"
                 className="inline-flex items-baseline gap-2.5 text-xl font-bold tracking-tight text-foreground"
               >
-                <span>Kontaktbanken</span>
-                <span className="text-sm font-normal text-muted-foreground">Mars</span>
+                <span>F1RST Mentor</span>
+                <span className="text-sm font-normal text-muted-foreground">AI-plattform</span>
               </Link>
               <nav aria-label="Huvudmeny" className="-mx-1 flex flex-wrap gap-1.5">
                 {NAV_ITEMS.map((item) => (
@@ -182,7 +182,7 @@ function RootComponent() {
             <Outlet />
           </main>
         </div>
-      </KontaktbankenProvider>
+      </MentorProvider>
     </QueryClientProvider>
   );
 }

@@ -81,7 +81,7 @@ export function scorePair(me: Profile, other: Profile): { score: number; reasons
   return { score, reasons };
 }
 
-/** Säkerhetsregel: unga under 18 matchas bara med F1RST-kontrollerade mentorer och träffas aldrig på tu man hand. */
+/** Säkerhetsregel: unga under 18 matchas bara med verifierade mentorer och träffas aldrig på tu man hand. */
 export function allowedPair(me: Profile, other: Profile): boolean {
   const young = me.role === "adept" ? me : other;
   const mentor = me.role === "mentor" ? me : other;
@@ -91,7 +91,7 @@ export function allowedPair(me: Profile, other: Profile): boolean {
 
 export function safetyNoteFor(me: Profile, other: Profile): string | null {
   const young = me.role === "adept" ? me : other;
-  if (young.age < 18) return "Under 18: ni träffas i grupp eller digitalt med en förälder eller ledare med. Mentorn är kontrollerad av F1RST.";
+  if (young.age < 18) return "Under 18: ni träffas i grupp eller digitalt med en förälder eller ledare med. Mentorn är verifierad via sin arbetsgivare.";
   return null;
 }
 

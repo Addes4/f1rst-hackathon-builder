@@ -1,4 +1,4 @@
-// F1RST Nätverk – datamodell. Profiler har medvetet inga fält för namn, bild eller kontaktuppgifter.
+// Vägen in – datamodell. Profiler har medvetet inga fält för namn, foto, kön eller kontaktuppgifter.
 
 export type Role = "adept" | "mentor";
 export type MeetFormat = "Digitalt" | "På plats" | "Båda";
@@ -80,7 +80,11 @@ export interface Profile {
   hoursPerMonth?: number;
   /** Mentor: områden hen helst hjälper till inom (utöver sitt eget). */
   wantsToHelp?: Field[];
-  /** Mentor: kontrollerad av F1RST, krävs för att träffa unga under 18. */
+  /** Vald anonym avatar (se avatars.ts). */
+  avatar?: string;
+  /** Mentor: typ av arbetsgivare, t.ex. "Storbank". Aldrig bolagsnamn. */
+  employer?: string;
+  /** Mentor: verifierad (bakgrundskontroll via arbetsgivaren), krävs för att träffa unga under 18. */
   verified?: boolean;
 }
 

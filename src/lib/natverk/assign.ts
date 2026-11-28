@@ -1,7 +1,7 @@
 // Tilldelning: varje adept får som mest en mentor, varje mentor tar emot så många som hen har tid till.
 //
 // Regler i den här ordningen:
-//   1. Bara ömsesidiga matchningar (båda har sagt ja). Unga under 18 bara med F1RST-kontrollerade mentorer.
+//   1. Bara ömsesidiga matchningar (båda har sagt ja). Unga under 18 bara med verifierade mentorer.
 //   2. Så många adepter som möjligt får en mentor.
 //   3. Måste någon bli utan, går de som saknar kontakter eller är först i familjen att plugga först.
 //   4. Därefter så bra val som möjligt för gruppen. Ett sämre val kostar rank², så två andrahandsval
@@ -219,9 +219,9 @@ export function assignMentors(mentees: CohortMentee[], mentors: Profile[]): Assi
   });
   checks.push({
     id: "sakerhet",
-    label: "Unga under 18 får bara F1RST-kontrollerade mentorer",
+    label: "Unga under 18 får bara verifierade mentorer",
     passed: unsafe.length === 0,
-    detail: unsafe.length ? `${unsafe.length} osäkra par.` : "Alla under 18 har en kontrollerad mentor.",
+    detail: unsafe.length ? `${unsafe.length} osäkra par.` : "Alla under 18 har en verifierad mentor.",
   });
   const envy: string[] = [];
   for (const me of mentees) {

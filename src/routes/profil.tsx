@@ -1,6 +1,8 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { ChipToggle, FieldLabel, ProfileCard, inputClass, primaryButton, secondaryButton } from "@/components/natverk/ui";
+import { Avatar } from "@/components/natverk/Avatar";
+import { AVATARS } from "@/lib/natverk/avatars";
 import { EXAMPLE_PROFILE } from "@/lib/natverk/data";
 import { useNatverk } from "@/lib/natverk/store";
 import {
@@ -18,7 +20,7 @@ import {
 } from "@/lib/natverk/types";
 
 export const Route = createFileRoute("/profil")({
-  head: () => ({ meta: [{ title: "Min profil – F1RST Nätverk" }] }),
+  head: () => ({ meta: [{ title: "Min profil – Vägen in" }] }),
   component: ProfilePage,
 });
 
@@ -93,12 +95,12 @@ function ProfilePage() {
   };
 
   return (
-    <div className="grid gap-10 lg:grid-cols-[1fr_380px]">
+    <div className="grid gap-10 lg:grid-cols-[1fr_400px]">
       <form onSubmit={submit} className="space-y-8" noValidate>
         <header className="space-y-2">
           <h1 className="text-3xl font-semibold text-foreground">Min profil</h1>
           <p className="max-w-xl text-base text-muted-foreground">
-            Berätta vem du är och vart du vill. Vi visar aldrig namn eller bild, bara en anonym rad och det du fyller i.
+            Berätta vem du är och vart du vill. Vi visar aldrig namn eller foto, bara din avatar, en anonym rad och det du fyller i.
           </p>
           <button type="button" onClick={fillExample} className="text-sm text-foreground underline underline-offset-4">
             Fyll i ett exempel
@@ -115,6 +117,25 @@ function ProfilePage() {
                 active={draft.role === r}
                 onClick={() => set("role", r)}
               />
+            ))}
+          </div>
+        </fieldset>
+
+        <fieldset className="space-y-3">
+          <legend className="text-sm font-medium text-foreground">Välj avatar</legend>
+          <p className="text-sm text-muted-foreground">Visas i stället för foto. Inga ansikten, så inget avslöjar vem du är.</p>
+          <div className="flex flex-wrap gap-2">
+            {AVATARS.map((a) => (
+              <button
+                key={a.id}
+                type="button"
+                aria-pressed={draft.avatar === a.id}
+                aria-label={`Avatar ${a.label.toLowerCase()}`}
+                onClick={() => set("avatar", a.id)}
+                className={`rounded-full p-1 transition-shadow ${draft.avatar === a.id ? "ring-2 ring-primary" : "ring-1 ring-transparent hover:ring-border"}`}
+              >
+                <Avatar preset={a} size={44} />
+              </button>
             ))}
           </div>
         </fieldset>
@@ -227,7 +248,7 @@ function ProfilePage() {
           <ProfileCard profile={preview} compact />
         </div>
         <p className="mt-3 text-sm text-muted-foreground">
-          Namn, bild och kontaktuppgifter finns inte i profilen och kan inte visas för någon.
+          Namn, foto, kön och kontaktuppgifter finns inte i profilen och kan inte visas för någon.
         </p>
       </aside>
     </div>

@@ -8,6 +8,7 @@ const adept = (id: string, p: Seed): Profile => ({ id, role: "adept", ...p });
 
 export const MENTORS: Profile[] = [
   mentor("m01", {
+    employer: "Storbank",
     age: 27, school: "HHS", program: "Civilekonom, finans", field: "Finans",
     title: "Analytiker inom investment banking",
     background: "Växte upp i Tensta och var först i familjen att plugga. Fick mitt första sommarjobb via en mentor.",
@@ -18,6 +19,7 @@ export const MENTORS: Profile[] = [
     city: "Stockholm", format: "Båda", hoursPerMonth: 3, wantsToHelp: ["Konsult"], verified: true,
   }),
   mentor("m02", {
+    employer: "Revisionsbyrå",
     age: 31, school: "HHS", program: "Civilekonom, redovisning", field: "Finans",
     title: "Revisor och teamledare",
     background: "Kom till Sverige som tolvåring. Jobbade extra i kassa genom hela gymnasiet.",
@@ -28,6 +30,7 @@ export const MENTORS: Profile[] = [
     city: "Stockholm", format: "Digitalt", hoursPerMonth: 2, wantsToHelp: ["Handel"], verified: true,
   }),
   mentor("m03", {
+    employer: "Kapitalförvaltare",
     age: 35, school: "SU", program: "Ekonomie kandidat", field: "Finans",
     title: "Portföljförvaltare",
     background: "Bytte från restaurangbranschen till finans vid 26.",
@@ -38,6 +41,7 @@ export const MENTORS: Profile[] = [
     city: "Stockholm", format: "På plats", hoursPerMonth: 2, verified: false,
   }),
   mentor("m04", {
+    employer: "Telekombolag",
     age: 26, school: "KTH", program: "Datateknik", field: "Tech",
     title: "Mjukvaruutvecklare",
     background: "Första i familjen på universitet, uppvuxen i Husby.",
@@ -48,6 +52,7 @@ export const MENTORS: Profile[] = [
     city: "Stockholm", format: "Båda", hoursPerMonth: 4, verified: true,
   }),
   mentor("m05", {
+    employer: "Fintechbolag",
     age: 29, school: "Chalmers", program: "Industriell ekonomi", field: "Tech",
     title: "Produktchef inom fintech",
     background: "Jobbade på lager under studierna för att få ihop ekonomin.",
@@ -58,6 +63,7 @@ export const MENTORS: Profile[] = [
     city: "Stockholm", format: "Digitalt", hoursPerMonth: 3, wantsToHelp: ["Finans", "Entreprenörskap"], verified: true,
   }),
   mentor("m06", {
+    employer: "Designbyrå",
     age: 33, school: "KTH", program: "Medieteknik", field: "Tech",
     title: "UX-designer",
     background: "Har dyslexi och fick kämpa i skolan, hittade rätt via en yrkeshögskola.",
@@ -68,6 +74,7 @@ export const MENTORS: Profile[] = [
     city: "Stockholm", format: "Båda", hoursPerMonth: 2, wantsToHelp: ["Media & kultur"], verified: true,
   }),
   mentor("m07", {
+    employer: "Advokatbyrå",
     age: 30, school: "SU", program: "Juristprogrammet", field: "Juridik",
     title: "Advokat inom affärsjuridik",
     background: "Uppvuxen i Rinkeby, ingen i familjen hade läst juridik.",
@@ -78,6 +85,7 @@ export const MENTORS: Profile[] = [
     city: "Stockholm", format: "Båda", hoursPerMonth: 3, verified: true,
   }),
   mentor("m08", {
+    employer: "Industribolag",
     age: 41, school: "Uppsala universitet", program: "Juristprogrammet", field: "Juridik",
     title: "Bolagsjurist",
     background: "Började som paralegal efter gymnasiet.",
@@ -88,6 +96,7 @@ export const MENTORS: Profile[] = [
     city: "Uppsala", format: "Digitalt", hoursPerMonth: 2, verified: false,
   }),
   mentor("m09", {
+    employer: "Managementkonsult",
     age: 28, school: "HHS", program: "Business & Economics", field: "Konsult",
     title: "Managementkonsult",
     background: "Pluggade och jobbade extra som barnvakt samtidigt.",
@@ -98,6 +107,7 @@ export const MENTORS: Profile[] = [
     city: "Stockholm", format: "Båda", hoursPerMonth: 3, wantsToHelp: ["Finans"], verified: true,
   }),
   mentor("m10", {
+    employer: "Konsultbolag",
     age: 25, school: "HHS", program: "Business & Economics", field: "Konsult",
     title: "Junior konsult",
     background: "Kom in via ett traineeprogram efter att ha sökt i två år.",
@@ -108,6 +118,7 @@ export const MENTORS: Profile[] = [
     city: "Stockholm", format: "Båda", hoursPerMonth: 2, verified: true,
   }),
   mentor("m11", {
+    employer: "Detaljhandelskedja",
     age: 34, school: "SU", program: "Medie- och kommunikationsvetenskap", field: "Marknadsföring",
     title: "Marknadschef",
     background: "Började med sociala medier för lokala företag i Botkyrka.",
@@ -118,6 +129,7 @@ export const MENTORS: Profile[] = [
     city: "Stockholm", format: "Båda", hoursPerMonth: 3, wantsToHelp: ["Media & kultur", "Handel"], verified: true,
   }),
   mentor("m12", {
+    employer: "Egen restaurangkedja",
     age: 38, school: "Ingen eftergymnasial utbildning", program: "Handelsprogrammet", field: "Entreprenörskap",
     title: "Grundare av en restaurangkedja",
     background: "Startade första företaget vid 19 utan startkapital.",
@@ -128,6 +140,7 @@ export const MENTORS: Profile[] = [
     city: "Stockholm", format: "På plats", hoursPerMonth: 2, wantsToHelp: ["Handel"], verified: true,
   }),
   mentor("m13", {
+    employer: "Byggbolag",
     age: 27, school: "KTH", program: "Samhällsbyggnad", field: "Bygg & fastighet",
     title: "Projektledare inom bygg",
     background: "Pappa är snickare, jag blev första ingenjören i släkten.",
@@ -138,6 +151,7 @@ export const MENTORS: Profile[] = [
     city: "Stockholm", format: "På plats", hoursPerMonth: 2, verified: true,
   }),
   mentor("m14", {
+    employer: "Fastighetsbolag",
     age: 45, school: "Yrkeshögskola", program: "Fastighetsförvaltning", field: "Bygg & fastighet",
     title: "Förvaltare",
     background: "Började som fastighetsskötare i Järva.",
@@ -148,6 +162,7 @@ export const MENTORS: Profile[] = [
     city: "Stockholm", format: "På plats", hoursPerMonth: 4, verified: true,
   }),
   mentor("m15", {
+    employer: "Universitetssjukhus",
     age: 32, school: "Karolinska institutet", program: "Läkarprogrammet", field: "Vård & life science",
     title: "Läkare",
     background: "Läste upp betygen på Komvux efter gymnasiet.",
@@ -158,6 +173,7 @@ export const MENTORS: Profile[] = [
     city: "Stockholm", format: "Digitalt", hoursPerMonth: 2, verified: true,
   }),
   mentor("m16", {
+    employer: "Läkemedelsbolag",
     age: 30, school: "Uppsala universitet", program: "Kemi", field: "Vård & life science",
     title: "Forskare inom läkemedel",
     background: "Har ADHD och hittade min grej i labbet.",
@@ -168,6 +184,7 @@ export const MENTORS: Profile[] = [
     city: "Uppsala", format: "Båda", hoursPerMonth: 2, verified: false,
   }),
   mentor("m17", {
+    employer: "Energibolag",
     age: 36, school: "Chalmers", program: "Elektroteknik", field: "Industri & energi",
     title: "Ingenjör inom energi",
     background: "Uppvuxen i Göteborg, gick naturprogrammet på distans.",
@@ -178,6 +195,7 @@ export const MENTORS: Profile[] = [
     city: "Göteborg", format: "Digitalt", hoursPerMonth: 2, verified: true,
   }),
   mentor("m18", {
+    employer: "Klädkedja",
     age: 24, school: "Södertörns högskola", program: "Företagsekonomi", field: "Handel",
     title: "Butikschef",
     background: "Började som extrajobbare på lagret som 16-åring.",
@@ -188,6 +206,7 @@ export const MENTORS: Profile[] = [
     city: "Stockholm", format: "På plats", hoursPerMonth: 4, verified: true,
   }),
   mentor("m19", {
+    employer: "Statlig myndighet",
     age: 29, school: "SU", program: "Statsvetenskap", field: "Offentlig sektor",
     title: "Utredare på myndighet",
     background: "Engagerad i fritidsgården där jag växte upp.",
@@ -198,6 +217,7 @@ export const MENTORS: Profile[] = [
     city: "Stockholm", format: "Båda", hoursPerMonth: 2, verified: true,
   }),
   mentor("m20", {
+    employer: "Produktionsbolag",
     age: 33, school: "KTH", program: "Medieteknik", field: "Media & kultur",
     title: "Producent för poddar och video",
     background: "Startade en YouTube-kanal som tonåring.",
@@ -293,6 +313,7 @@ export const EXAMPLE_PROFILE: Omit<Profile, "id"> = {
   languages: ["Svenska", "Arabiska", "Engelska"],
   city: "Stockholm",
   format: "Båda",
+  avatar: "berg-sand",
 };
 
 export const SEED_EVENTS: NetworkEvent[] = [
@@ -339,8 +360,8 @@ export const SEED_EVENTS: NetworkEvent[] = [
     lat: 59.3498, lng: 18.0707, capacity: 50, takenSeats: 31, restriction: { kind: "skola", school: "KTH" },
   },
   {
-    id: "e08", title: "Mentorträff för nya mentorer", organizer: "F1RST",
-    description: "Introduktion för dig som vill bli mentor: säkerhetsregler, upplägg och första mötet.",
+    id: "e08", title: "Mentorträff för nya mentorer", organizer: "Vägen in",
+    description: "För medarbetare vars bolag är med: säkerhetsregler, upplägg och det första mötet.",
     date: "2026-12-08", time: "17:30", place: "Sergels torg, Kulturhuset",
     lat: 59.3326, lng: 18.0649, capacity: 30, takenSeats: 12, restriction: { kind: "roll", role: "mentor" },
   },

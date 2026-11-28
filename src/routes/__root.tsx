@@ -19,6 +19,7 @@ const NAV_ITEMS = [
   { to: "/matchningar", label: "Matchningar" },
   { to: "/tilldelning", label: "Tilldelning" },
   { to: "/event", label: "Event" },
+  { to: "/foretag", label: "För företag" },
   { to: "/profil", label: "Min profil" },
 ] as const;
 
@@ -87,17 +88,17 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "F1RST Nätverk – kontakter för alla" },
+      { title: "Vägen in – mentorer från bolag som vill hjälpa unga" },
       {
         name: "description",
         content:
-          "Anonym matchning mellan unga och mentorer, plus nätverksevent på karta. Inga namn, inga bilder.",
+          "Bolag ger unga kontakter: anonym matchning med mentorer, rättvis fördelning och nätverksevent på karta.",
       },
-      { property: "og:title", content: "F1RST Nätverk – kontakter för alla" },
+      { property: "og:title", content: "Vägen in – mentorer från bolag som vill hjälpa unga" },
       {
         property: "og:description",
         content:
-          "Anonym matchning mellan unga och mentorer, plus nätverksevent på karta. Inga namn, inga bilder.",
+          "Bolag ger unga kontakter: anonym matchning med mentorer, rättvis fördelning och nätverksevent på karta.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -152,7 +153,7 @@ function RootComponent() {
                 to="/"
                 className="inline-flex items-baseline gap-2.5 text-lg font-semibold tracking-tight text-foreground"
               >
-                <span>F1RST Nätverk</span>
+                <span>Vägen in</span>
                 <span className="text-sm font-normal text-muted-foreground">kontakter för alla</span>
               </Link>
               <nav aria-label="Huvudmeny" className="-mx-1 flex flex-wrap gap-1.5">

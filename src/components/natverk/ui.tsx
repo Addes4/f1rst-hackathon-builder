@@ -1,4 +1,6 @@
 import type { ReactNode } from "react";
+import { Avatar } from "@/components/natverk/Avatar";
+import { avatarFor } from "@/lib/natverk/avatars";
 import { headline } from "@/lib/natverk/match";
 import type { MatchReason, Profile } from "@/lib/natverk/types";
 
@@ -66,12 +68,16 @@ export function ProfileCard({
   return (
     <div className="space-y-5">
       <div className="flex items-start justify-between gap-4">
-        <div>
-          <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
-            {profile.role === "mentor" ? "Mentor" : "Adept"} · anonym profil
-          </p>
-          <h2 className="mt-1 text-2xl font-semibold text-foreground">{headline(profile)}</h2>
-          <p className="mt-1 text-base text-muted-foreground">{profile.title}</p>
+        <div className="flex items-start gap-4">
+          <Avatar preset={avatarFor(profile)} size={compact ? 52 : 64} />
+          <div>
+            <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
+              {profile.role === "mentor" ? `Mentor${profile.employer ? ` · via ${profile.employer.toLowerCase()}` : ""}` : "Adept"} · anonym
+              {profile.role === "mentor" && profile.verified ? " · verifierad" : ""}
+            </p>
+            <h2 className="mt-1 text-2xl font-semibold text-foreground">{headline(profile)}</h2>
+            <p className="mt-1 text-base text-muted-foreground">{profile.title}</p>
+          </div>
         </div>
         {score !== undefined && (
           <div className="shrink-0 text-right">

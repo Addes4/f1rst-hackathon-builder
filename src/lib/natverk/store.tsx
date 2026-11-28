@@ -4,7 +4,7 @@ import { ALL_PROFILES, MENTORS, SEED_EVENTS } from "./data";
 import { suggestionsFor } from "./match";
 import type { NetworkEvent, Profile, Suggestion, SwipeChoice } from "./types";
 
-const STORAGE_KEY = "f1rst_natverk_v2";
+const STORAGE_KEY = "vagen_in_v1";
 
 export type SignupStatus = "anmäld" | "reserv";
 

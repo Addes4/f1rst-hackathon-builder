@@ -1,13 +1,16 @@
 import { useMemo, useState } from "react";
 import { Link, createFileRoute } from "@tanstack/react-router";
+import { Avatar } from "@/components/natverk/Avatar";
 import { inputClass } from "@/components/natverk/ui";
+import { avatarFor } from "@/lib/natverk/avatars";
 import { assignMentors, mentorCapacity, type AssignmentResult } from "@/lib/natverk/assign";
 import { MENTORS } from "@/lib/natverk/data";
 import { headline } from "@/lib/natverk/match";
 import { useNatverk } from "@/lib/natverk/store";
+import type { Profile } from "@/lib/natverk/types";
 
 export const Route = createFileRoute("/tilldelning")({
-  head: () => ({ meta: [{ title: "Tilldelning – F1RST Nätverk" }] }),
+  head: () => ({ meta: [{ title: "Tilldelning – Vägen in" }] }),
   component: AssignmentPage,
 });
 
@@ -20,7 +23,7 @@ const mentorLabel = (id: string | null) => {
 
 const RULES = [
   "Bara ömsesidiga matchningar: båda har sagt ja.",
-  "Unga under 18 får bara mentorer som F1RST har kontrollerat.",
+  "Unga under 18 får bara verifierade mentorer.",
   "Så många adepter som möjligt får en mentor.",
   "Måste någon bli utan går de som saknar kontakter eller är först i familjen att plugga först.",
   "Sedan så bra val som möjligt för hela gruppen: hellre två andrahandsval än ett förstahandsval och ett fjärdehandsval.",
@@ -50,7 +53,7 @@ function AssignmentPage() {
       <header className="space-y-3">
         <h1 className="text-3xl font-semibold text-foreground">Tilldelning</h1>
         <p className="max-w-3xl text-base text-muted-foreground">
-          När alla har swipat och rangordnat sina matchningar fördelar F1RST mentorerna för hela gruppen på en gång. Så
+          När alla har swipat och rangordnat sina matchningar fördelas mentorerna för hela gruppen på en gång. Så
           kan två personer inte "ta" samma mentor, och ingen blir utan i onödan.
         </p>
         <p className="text-2xl font-semibold tabular-nums">
@@ -141,11 +144,25 @@ function AssignmentPage() {
                 return (
                   <tr key={c.profile.id} className={`border-b border-border last:border-0 align-top ${moved ? "bg-muted" : ""}`}>
                     <td className="px-4 py-3 font-medium">
-                      {headline(c.profile)}
-                      {c.isMe && <span className="ml-2 rounded-full border border-foreground px-2 py-0.5 text-xs">Du</span>}
+                      <span className="flex items-center gap-2.5">
+                        <Avatar preset={avatarFor(c.profile)} size={28} />
+                        <span>
+                          {headline(c.profile)}
+                          {c.isMe && <span className="ml-2 rounded-full border border-foreground px-2 py-0.5 text-xs">Du</span>}
+                        </span>
+                      </span>
                     </td>
                     <td className="px-4 py-3 text-muted-foreground">{ranking.length ? ranking.map((id) => mentorById.get(id)?.field.toLowerCase() + " · " + id).join(", ") : "–"}</td>
-                    <td className="px-4 py-3">{mentorLabel(a?.mentorId ?? null)}</td>
+                    <td className="px-4 py-3">
+                      {a?.mentorId && mentorById.get(a.mentorId) ? (
+                        <span className="flex items-center gap-2.5">
+                          <Avatar preset={avatarFor(mentorById.get(a.mentorId) as Profile)} size={28} />
+                          {mentorLabel(a.mentorId)}
+                        </span>
+                      ) : (
+                        "–"
+                      )}
+                    </td>
                     <td className="px-4 py-3 tabular-nums">{a?.mentorId ? `${c.ranking.indexOf(a.mentorId) + 1}:a` : "–"}</td>
                     <td className="px-4 py-3 text-sm text-muted-foreground">
                       {moved

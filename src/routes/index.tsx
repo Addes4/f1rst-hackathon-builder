@@ -7,8 +7,8 @@ import type { SwipeChoice } from "@/lib/natverk/types";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "F1RST Nätverk – hitta din mentor" },
-      { name: "description", content: "Anonym matchning mellan unga och mentorer. Swipa bland åtta förslag och se dina matchningar." },
+      { title: "Vägen in – hitta din mentor" },
+      { name: "description", content: "Mentorer från bolag som vill hjälpa unga in. Anonym matchning: swipa bland åtta förslag och se dina matchningar." },
     ],
   }),
   component: SwipePage,
@@ -58,13 +58,19 @@ function SwipePage() {
       <section className="mx-auto max-w-xl space-y-6 py-10 text-center">
         <h1 className="text-4xl font-semibold text-foreground">Kontakter ska inte bero på vem man råkar känna.</h1>
         <p className="text-lg text-muted-foreground">
-          Fyll i din bakgrund, dina mål och din utbildning. Du får åtta anonyma förslag på mentorer som liknar dig eller
-          dina ambitioner. Swipa, och se vilka som vill träffa dig också.
+          Medarbetare på bolag som vill hjälpa unga ställer upp som mentorer. Fyll i din bakgrund, dina mål och din
+          utbildning, så får du åtta anonyma förslag som liknar dig eller dina ambitioner. Swipa, och se vilka som vill
+          träffa dig också.
         </p>
-        <p className="text-base text-muted-foreground">Inga namn. Inga bilder. Bara det som spelar roll.</p>
-        <Link to="/profil" className={primaryButton}>
-          Skapa profil
-        </Link>
+        <p className="text-base text-muted-foreground">Inga namn. Inga foton. Bara det som spelar roll.</p>
+        <div className="flex flex-wrap justify-center gap-3">
+          <Link to="/profil" className={primaryButton}>
+            Skapa profil
+          </Link>
+          <Link to="/foretag" className={secondaryButton}>
+            För företag
+          </Link>
+        </div>
       </section>
     );
   }

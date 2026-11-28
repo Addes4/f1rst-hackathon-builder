@@ -7,7 +7,7 @@ import { useNatverk } from "@/lib/natverk/store";
 import { SCHOOLS, type NetworkEvent, type Restriction } from "@/lib/natverk/types";
 
 export const Route = createFileRoute("/event")({
-  head: () => ({ meta: [{ title: "Event – F1RST Nätverk" }] }),
+  head: () => ({ meta: [{ title: "Event – Vägen in" }] }),
   component: EventsPage,
 });
 

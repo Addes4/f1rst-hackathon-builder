@@ -1,13 +1,15 @@
 import { useState } from "react";
 import { Link, createFileRoute } from "@tanstack/react-router";
 import { ProfileCard, inputClass, primaryButton, secondaryButton } from "@/components/natverk/ui";
+import { Avatar } from "@/components/natverk/Avatar";
 import { mentorCapacity } from "@/lib/natverk/assign";
+import { avatarFor } from "@/lib/natverk/avatars";
 import { headline } from "@/lib/natverk/match";
 import { useNatverk } from "@/lib/natverk/store";
 import type { Suggestion } from "@/lib/natverk/types";
 
 export const Route = createFileRoute("/matchningar")({
-  head: () => ({ meta: [{ title: "Matchningar – F1RST Nätverk" }] }),
+  head: () => ({ meta: [{ title: "Matchningar – Vägen in" }] }),
   component: MatchesPage,
 });
 
@@ -95,8 +97,9 @@ function MatchesPage() {
                   const isMine = id === mine.mentorId;
                   return (
                     <li key={id} className={`flex flex-wrap items-center justify-between gap-2 rounded-xl border bg-card px-4 py-3 ${isMine ? "border-primary" : "border-border"}`}>
-                      <span>
-                        <span className="mr-3 tabular-nums text-muted-foreground">{i + 1}.</span>
+                      <span className="flex items-center gap-2.5">
+                        <span className="tabular-nums text-muted-foreground">{i + 1}.</span>
+                        <Avatar preset={avatarFor(m.profile)} size={28} />
                         <span className="font-medium">{headline(m.profile)}</span>
                         <span className="text-muted-foreground"> · {m.profile.title}</span>
                       </span>

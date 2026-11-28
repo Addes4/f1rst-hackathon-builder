@@ -35,7 +35,7 @@ describe("anonym matchning", () => {
     }
   });
 
-  it("säkerhet: unga under 18 matchas bara med F1RST-kontrollerade mentorer", () => {
+  it("säkerhet: unga under 18 matchas bara med verifierade mentorer", () => {
     const young: Profile = { ...me, age: 16 };
     const s = suggestionsFor(young, ALL_PROFILES);
     expect(s.length).toBeGreaterThan(0);

@@ -1,9 +1,10 @@
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
-import { ALL_PROFILES, SEED_EVENTS } from "./data";
+import { assignMentors, buildCohort, type AssignmentResult, type CohortMentee } from "./assign";
+import { ALL_PROFILES, MENTORS, SEED_EVENTS } from "./data";
 import { suggestionsFor } from "./match";
 import type { NetworkEvent, Profile, Suggestion, SwipeChoice } from "./types";
 
-const STORAGE_KEY = "f1rst_natverk_v1";
+const STORAGE_KEY = "f1rst_natverk_v2";
 
 export type SignupStatus = "anmäld" | "reserv";
 
@@ -13,15 +14,23 @@ interface State {
   messages: Record<string, string>;
   createdEvents: NetworkEvent[];
   signups: Record<string, SignupStatus>;
+  /** Adeptens matchningar i preferensordning. */
+  ranking: string[];
 }
 
-const EMPTY: State = { profile: null, swipes: {}, messages: {}, createdEvents: [], signups: {} };
+const EMPTY: State = { profile: null, swipes: {}, messages: {}, createdEvents: [], signups: {}, ranking: [] };
 
 interface Ctx extends State {
   hydrated: boolean;
   suggestions: Suggestion[];
   matches: Suggestion[];
   events: NetworkEvent[];
+  /** Rangordningen som faktiskt används (en enda matchning väljs automatiskt). */
+  effectiveRanking: string[];
+  needsRanking: boolean;
+  cohort: CohortMentee[];
+  assignment: AssignmentResult;
+  setRanking: (ids: string[]) => void;
   saveProfile: (p: Omit<Profile, "id">) => void;
   swipe: (profileId: string, choice: SwipeChoice) => void;
   resetSwipes: () => void;
@@ -65,6 +74,12 @@ export function NatverkProvider({ children }: { children: ReactNode }) {
     [suggestions, state.swipes],
   );
   const events = useMemo(() => [...SEED_EVENTS, ...state.createdEvents], [state.createdEvents]);
+  const matchIds = matches.map((m) => m.profile.id);
+  const ranked = state.ranking.filter((id) => matchIds.includes(id));
+  const effectiveRanking = matchIds.length === 1 ? matchIds : ranked.length === matchIds.length ? ranked : [];
+  const needsRanking = state.profile?.role === "adept" && matchIds.length > 1 && effectiveRanking.length === 0;
+  const cohort = useMemo(() => buildCohort(state.profile, effectiveRanking), [state.profile, effectiveRanking.join(",")]);
+  const assignment = useMemo(() => assignMentors(cohort, MENTORS), [cohort]);
 
   const value: Ctx = {
     ...state,
@@ -72,15 +87,21 @@ export function NatverkProvider({ children }: { children: ReactNode }) {
     suggestions,
     matches,
     events,
+    effectiveRanking,
+    needsRanking,
+    cohort,
+    assignment,
+    setRanking: (ids) => setState((s) => ({ ...s, ranking: ids })),
     saveProfile: (p) =>
       setState((s) => ({
         ...s,
         profile: { ...p, id: "me" },
         // nya svar ger nya förslag
         swipes: {},
+        ranking: [],
       })),
     swipe: (profileId, choice) => setState((s) => ({ ...s, swipes: { ...s.swipes, [profileId]: choice } })),
-    resetSwipes: () => setState((s) => ({ ...s, swipes: {} })),
+    resetSwipes: () => setState((s) => ({ ...s, swipes: {}, ranking: [] })),
     sendMessage: (profileId, text) => setState((s) => ({ ...s, messages: { ...s.messages, [profileId]: text } })),
     createEvent: (e) => {
       const created: NetworkEvent = { ...e, id: `egen-${Date.now()}`, takenSeats: 0, createdByMe: true };

@@ -25,11 +25,12 @@ describe("anonym matchning", () => {
     expect(top.reasons.some((r) => r.label.includes("Samma område"))).toBe(true);
   });
 
-  it("visar en anonym rad utan namn: 'Kille, 23, HHS, finans'", () => {
-    expect(headline(me)).toBe("Kille, 23, HHS, finans");
+  it("visar en anonym rad utan namn eller kön: '23, HHS, finans'", () => {
+    expect(headline(me)).toBe("23, HHS, finans");
     for (const p of ALL_PROFILES) {
       expect(Object.keys(p)).not.toContain("name");
       expect(Object.keys(p)).not.toContain("photo");
+      expect(Object.keys(p)).not.toContain("gender");
       expect(JSON.stringify(p)).not.toMatch(/@|\+46|\b07\d{8}\b/);
     }
   });

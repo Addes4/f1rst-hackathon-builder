@@ -17,6 +17,7 @@ import { NatverkProvider, useNatverk } from "../lib/natverk/store";
 const NAV_ITEMS = [
   { to: "/", label: "Matcha" },
   { to: "/matchningar", label: "Matchningar" },
+  { to: "/tilldelning", label: "Tilldelning" },
   { to: "/event", label: "Event" },
   { to: "/profil", label: "Min profil" },
 ] as const;

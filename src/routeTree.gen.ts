@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as EventRouteImport } from './routes/event'
 import { Route as MatchningarRouteImport } from './routes/matchningar'
 import { Route as ProfilRouteImport } from './routes/profil'
+import { Route as TilldelningRouteImport } from './routes/tilldelning'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -34,18 +35,25 @@ const ProfilRoute = ProfilRouteImport.update({
   path: '/profil',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TilldelningRoute = TilldelningRouteImport.update({
+  id: '/tilldelning',
+  path: '/tilldelning',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/event': typeof EventRoute
   '/matchningar': typeof MatchningarRoute
   '/profil': typeof ProfilRoute
+  '/tilldelning': typeof TilldelningRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/event': typeof EventRoute
   '/matchningar': typeof MatchningarRoute
   '/profil': typeof ProfilRoute
+  '/tilldelning': typeof TilldelningRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -53,13 +61,14 @@ export interface FileRoutesById {
   '/event': typeof EventRoute
   '/matchningar': typeof MatchningarRoute
   '/profil': typeof ProfilRoute
+  '/tilldelning': typeof TilldelningRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/event' | '/matchningar' | '/profil'
+  fullPaths: '/' | '/event' | '/matchningar' | '/profil' | '/tilldelning'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/event' | '/matchningar' | '/profil'
-  id: '__root__' | '/' | '/event' | '/matchningar' | '/profil'
+  to: '/' | '/event' | '/matchningar' | '/profil' | '/tilldelning'
+  id: '__root__' | '/' | '/event' | '/matchningar' | '/profil' | '/tilldelning'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -67,6 +76,7 @@ export interface RootRouteChildren {
   EventRoute: typeof EventRoute
   MatchningarRoute: typeof MatchningarRoute
   ProfilRoute: typeof ProfilRoute
+  TilldelningRoute: typeof TilldelningRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -99,6 +109,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProfilRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/tilldelning': {
+      id: '/tilldelning'
+      path: '/tilldelning'
+      fullPath: '/tilldelning'
+      preLoaderRoute: typeof TilldelningRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -107,6 +124,7 @@ const rootRouteChildren: RootRouteChildren = {
   EventRoute: EventRoute,
   MatchningarRoute: MatchningarRoute,
   ProfilRoute: ProfilRoute,
+  TilldelningRoute: TilldelningRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

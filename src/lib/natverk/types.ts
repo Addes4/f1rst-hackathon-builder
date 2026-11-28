@@ -1,7 +1,6 @@
 // F1RST Nätverk – datamodell. Profiler har medvetet inga fält för namn, bild eller kontaktuppgifter.
 
 export type Role = "adept" | "mentor";
-export type Gender = "Kille" | "Tjej" | "Icke-binär" | "Vill inte ange";
 export type MeetFormat = "Digitalt" | "På plats" | "Båda";
 
 export const FIELDS = [
@@ -61,7 +60,6 @@ export const LANGUAGES = ["Svenska", "Engelska", "Arabiska", "Somaliska", "Persi
 export interface Profile {
   id: string;
   role: Role;
-  gender: Gender;
   age: number;
   school: string;
   program: string;

@@ -8,7 +8,7 @@ const adept = (id: string, p: Seed): Profile => ({ id, role: "adept", ...p });
 
 export const MENTORS: Profile[] = [
   mentor("m01", {
-    gender: "Kille", age: 27, school: "HHS", program: "Civilekonom, finans", field: "Finans",
+    age: 27, school: "HHS", program: "Civilekonom, finans", field: "Finans",
     title: "Analytiker inom investment banking",
     background: "Växte upp i Tensta och var först i familjen att plugga. Fick mitt första sommarjobb via en mentor.",
     goals: "Vill hjälpa fler utan kontakter in i banksektorn.",
@@ -18,7 +18,7 @@ export const MENTORS: Profile[] = [
     city: "Stockholm", format: "Båda", hoursPerMonth: 3, wantsToHelp: ["Konsult"], verified: true,
   }),
   mentor("m02", {
-    gender: "Tjej", age: 31, school: "HHS", program: "Civilekonom, redovisning", field: "Finans",
+    age: 31, school: "HHS", program: "Civilekonom, redovisning", field: "Finans",
     title: "Revisor och teamledare",
     background: "Kom till Sverige som tolvåring. Jobbade extra i kassa genom hela gymnasiet.",
     goals: "Visa att det finns många vägar in i ekonomiyrken.",
@@ -28,7 +28,7 @@ export const MENTORS: Profile[] = [
     city: "Stockholm", format: "Digitalt", hoursPerMonth: 2, wantsToHelp: ["Handel"], verified: true,
   }),
   mentor("m03", {
-    gender: "Kille", age: 35, school: "SU", program: "Ekonomie kandidat", field: "Finans",
+    age: 35, school: "SU", program: "Ekonomie kandidat", field: "Finans",
     title: "Portföljförvaltare",
     background: "Bytte från restaurangbranschen till finans vid 26.",
     goals: "Hjälpa unga som bytt bana eller tvekar på studier.",
@@ -38,7 +38,7 @@ export const MENTORS: Profile[] = [
     city: "Stockholm", format: "På plats", hoursPerMonth: 2, verified: false,
   }),
   mentor("m04", {
-    gender: "Tjej", age: 26, school: "KTH", program: "Datateknik", field: "Tech",
+    age: 26, school: "KTH", program: "Datateknik", field: "Tech",
     title: "Mjukvaruutvecklare",
     background: "Första i familjen på universitet, uppvuxen i Husby.",
     goals: "Få fler tjejer och unga från förorten att välja tech.",
@@ -48,7 +48,7 @@ export const MENTORS: Profile[] = [
     city: "Stockholm", format: "Båda", hoursPerMonth: 4, verified: true,
   }),
   mentor("m05", {
-    gender: "Kille", age: 29, school: "Chalmers", program: "Industriell ekonomi", field: "Tech",
+    age: 29, school: "Chalmers", program: "Industriell ekonomi", field: "Tech",
     title: "Produktchef inom fintech",
     background: "Jobbade på lager under studierna för att få ihop ekonomin.",
     goals: "Hjälpa unga mellan teknik och affär.",
@@ -58,7 +58,7 @@ export const MENTORS: Profile[] = [
     city: "Stockholm", format: "Digitalt", hoursPerMonth: 3, wantsToHelp: ["Finans", "Entreprenörskap"], verified: true,
   }),
   mentor("m06", {
-    gender: "Icke-binär", age: 33, school: "KTH", program: "Medieteknik", field: "Tech",
+    age: 33, school: "KTH", program: "Medieteknik", field: "Tech",
     title: "UX-designer",
     background: "Har dyslexi och fick kämpa i skolan, hittade rätt via en yrkeshögskola.",
     goals: "Visa att man inte måste gå en rak väg.",
@@ -68,7 +68,7 @@ export const MENTORS: Profile[] = [
     city: "Stockholm", format: "Båda", hoursPerMonth: 2, wantsToHelp: ["Media & kultur"], verified: true,
   }),
   mentor("m07", {
-    gender: "Tjej", age: 30, school: "SU", program: "Juristprogrammet", field: "Juridik",
+    age: 30, school: "SU", program: "Juristprogrammet", field: "Juridik",
     title: "Advokat inom affärsjuridik",
     background: "Uppvuxen i Rinkeby, ingen i familjen hade läst juridik.",
     goals: "Fler juriststudenter från alla delar av staden.",
@@ -78,7 +78,7 @@ export const MENTORS: Profile[] = [
     city: "Stockholm", format: "Båda", hoursPerMonth: 3, verified: true,
   }),
   mentor("m08", {
-    gender: "Kille", age: 41, school: "Uppsala universitet", program: "Juristprogrammet", field: "Juridik",
+    age: 41, school: "Uppsala universitet", program: "Juristprogrammet", field: "Juridik",
     title: "Bolagsjurist",
     background: "Började som paralegal efter gymnasiet.",
     goals: "Hjälpa unga att förstå vägarna in i juridiken.",
@@ -88,7 +88,7 @@ export const MENTORS: Profile[] = [
     city: "Uppsala", format: "Digitalt", hoursPerMonth: 2, verified: false,
   }),
   mentor("m09", {
-    gender: "Tjej", age: 28, school: "HHS", program: "Business & Economics", field: "Konsult",
+    age: 28, school: "HHS", program: "Business & Economics", field: "Konsult",
     title: "Managementkonsult",
     background: "Pluggade och jobbade extra som barnvakt samtidigt.",
     goals: "Avmystifiera case-intervjuer.",
@@ -98,7 +98,7 @@ export const MENTORS: Profile[] = [
     city: "Stockholm", format: "Båda", hoursPerMonth: 3, wantsToHelp: ["Finans"], verified: true,
   }),
   mentor("m10", {
-    gender: "Kille", age: 25, school: "HHS", program: "Business & Economics", field: "Konsult",
+    age: 25, school: "HHS", program: "Business & Economics", field: "Konsult",
     title: "Junior konsult",
     background: "Kom in via ett traineeprogram efter att ha sökt i två år.",
     goals: "Dela allt jag lärde mig av alla avslag.",
@@ -108,7 +108,7 @@ export const MENTORS: Profile[] = [
     city: "Stockholm", format: "Båda", hoursPerMonth: 2, verified: true,
   }),
   mentor("m11", {
-    gender: "Tjej", age: 34, school: "SU", program: "Medie- och kommunikationsvetenskap", field: "Marknadsföring",
+    age: 34, school: "SU", program: "Medie- och kommunikationsvetenskap", field: "Marknadsföring",
     title: "Marknadschef",
     background: "Började med sociala medier för lokala företag i Botkyrka.",
     goals: "Hjälpa kreativa unga att ta betalt för det de kan.",
@@ -118,7 +118,7 @@ export const MENTORS: Profile[] = [
     city: "Stockholm", format: "Båda", hoursPerMonth: 3, wantsToHelp: ["Media & kultur", "Handel"], verified: true,
   }),
   mentor("m12", {
-    gender: "Kille", age: 38, school: "Ingen eftergymnasial utbildning", program: "Handelsprogrammet", field: "Entreprenörskap",
+    age: 38, school: "Ingen eftergymnasial utbildning", program: "Handelsprogrammet", field: "Entreprenörskap",
     title: "Grundare av en restaurangkedja",
     background: "Startade första företaget vid 19 utan startkapital.",
     goals: "Visa att entreprenörskap är en väg för alla.",
@@ -128,7 +128,7 @@ export const MENTORS: Profile[] = [
     city: "Stockholm", format: "På plats", hoursPerMonth: 2, wantsToHelp: ["Handel"], verified: true,
   }),
   mentor("m13", {
-    gender: "Tjej", age: 27, school: "KTH", program: "Samhällsbyggnad", field: "Bygg & fastighet",
+    age: 27, school: "KTH", program: "Samhällsbyggnad", field: "Bygg & fastighet",
     title: "Projektledare inom bygg",
     background: "Pappa är snickare, jag blev första ingenjören i släkten.",
     goals: "Fler tjejer på byggarbetsplatser.",
@@ -138,7 +138,7 @@ export const MENTORS: Profile[] = [
     city: "Stockholm", format: "På plats", hoursPerMonth: 2, verified: true,
   }),
   mentor("m14", {
-    gender: "Kille", age: 45, school: "Yrkeshögskola", program: "Fastighetsförvaltning", field: "Bygg & fastighet",
+    age: 45, school: "Yrkeshögskola", program: "Fastighetsförvaltning", field: "Bygg & fastighet",
     title: "Förvaltare",
     background: "Började som fastighetsskötare i Järva.",
     goals: "Visa vägarna in i fastighetsbranschen utan lång utbildning.",
@@ -148,7 +148,7 @@ export const MENTORS: Profile[] = [
     city: "Stockholm", format: "På plats", hoursPerMonth: 4, verified: true,
   }),
   mentor("m15", {
-    gender: "Tjej", age: 32, school: "Karolinska institutet", program: "Läkarprogrammet", field: "Vård & life science",
+    age: 32, school: "Karolinska institutet", program: "Läkarprogrammet", field: "Vård & life science",
     title: "Läkare",
     background: "Läste upp betygen på Komvux efter gymnasiet.",
     goals: "Hjälpa unga som tror att det är för sent.",
@@ -158,7 +158,7 @@ export const MENTORS: Profile[] = [
     city: "Stockholm", format: "Digitalt", hoursPerMonth: 2, verified: true,
   }),
   mentor("m16", {
-    gender: "Kille", age: 30, school: "Uppsala universitet", program: "Kemi", field: "Vård & life science",
+    age: 30, school: "Uppsala universitet", program: "Kemi", field: "Vård & life science",
     title: "Forskare inom läkemedel",
     background: "Har ADHD och hittade min grej i labbet.",
     goals: "Fler unga i naturvetenskap.",
@@ -168,7 +168,7 @@ export const MENTORS: Profile[] = [
     city: "Uppsala", format: "Båda", hoursPerMonth: 2, verified: false,
   }),
   mentor("m17", {
-    gender: "Tjej", age: 36, school: "Chalmers", program: "Elektroteknik", field: "Industri & energi",
+    age: 36, school: "Chalmers", program: "Elektroteknik", field: "Industri & energi",
     title: "Ingenjör inom energi",
     background: "Uppvuxen i Göteborg, gick naturprogrammet på distans.",
     goals: "Locka fler till teknik och klimatjobb.",
@@ -178,7 +178,7 @@ export const MENTORS: Profile[] = [
     city: "Göteborg", format: "Digitalt", hoursPerMonth: 2, verified: true,
   }),
   mentor("m18", {
-    gender: "Kille", age: 24, school: "Södertörns högskola", program: "Företagsekonomi", field: "Handel",
+    age: 24, school: "Södertörns högskola", program: "Företagsekonomi", field: "Handel",
     title: "Butikschef",
     background: "Började som extrajobbare på lagret som 16-åring.",
     goals: "Hjälpa unga att få sitt första jobb.",
@@ -188,7 +188,7 @@ export const MENTORS: Profile[] = [
     city: "Stockholm", format: "På plats", hoursPerMonth: 4, verified: true,
   }),
   mentor("m19", {
-    gender: "Tjej", age: 29, school: "SU", program: "Statsvetenskap", field: "Offentlig sektor",
+    age: 29, school: "SU", program: "Statsvetenskap", field: "Offentlig sektor",
     title: "Utredare på myndighet",
     background: "Engagerad i fritidsgården där jag växte upp.",
     goals: "Visa att offentlig sektor är en karriär.",
@@ -198,7 +198,7 @@ export const MENTORS: Profile[] = [
     city: "Stockholm", format: "Båda", hoursPerMonth: 2, verified: true,
   }),
   mentor("m20", {
-    gender: "Kille", age: 33, school: "KTH", program: "Medieteknik", field: "Media & kultur",
+    age: 33, school: "KTH", program: "Medieteknik", field: "Media & kultur",
     title: "Producent för poddar och video",
     background: "Startade en YouTube-kanal som tonåring.",
     goals: "Hjälpa kreatörer att göra det till ett jobb.",
@@ -211,60 +211,67 @@ export const MENTORS: Profile[] = [
 
 export const ADEPTS: Profile[] = [
   adept("a01", {
-    gender: "Kille", age: 21, school: "HHS", program: "Business & Economics", field: "Finans",
+    age: 21, school: "HHS", program: "Business & Economics", field: "Finans",
     title: "Läser andra året", background: "Första i familjen att plugga, jobbar helger i butik.",
     goals: "Sommarpraktik inom bank eller private equity.", experience: "Kassa och lager, ekonomiansvarig i en studentförening.",
     interests: ["Aktier", "Fotboll"], help: ["Intervjuträning", "Branschkontakter"],
     tags: ["Första i familjen att plugga", "Behöver tjäna pengar nu"], languages: ["Svenska", "Arabiska"], city: "Stockholm", format: "Båda",
   }),
   adept("a02", {
-    gender: "Tjej", age: 17, school: "Gymnasiet", program: "Teknikprogrammet", field: "Tech",
+    age: 17, school: "Gymnasiet", program: "Teknikprogrammet", field: "Tech",
     title: "Går tredje året", background: "Kodar på fritiden, ingen i familjen jobbar med tech.",
     goals: "Plugga datateknik och få ett första extrajobb inom IT.", experience: "Har byggt en egen app, ledare i kodklubb.",
     interests: ["Kod", "Gaming"], help: ["Studieval", "Tips om extrajobb"],
     tags: ["Saknar kontakter i branschen"], languages: ["Svenska", "Somaliska"], city: "Stockholm", format: "Digitalt",
   }),
   adept("a03", {
-    gender: "Kille", age: 19, school: "Gymnasiet", program: "Ekonomiprogrammet", field: "Juridik",
+    age: 19, school: "Gymnasiet", program: "Ekonomiprogrammet", field: "Juridik",
     title: "Tar studenten i vår", background: "Vill bli jurist men känner ingen som är det.",
     goals: "Komma in på juristprogrammet.", experience: "Extrajobb på restaurang.",
     interests: ["Debatt", "Basket"], help: ["Studieval", "Fika och frågor"],
     tags: ["Saknar kontakter i branschen", "Behöver tjäna pengar nu"], languages: ["Svenska", "Tigrinja"], city: "Stockholm", format: "Båda",
   }),
   adept("a04", {
-    gender: "Tjej", age: 23, school: "KTH", program: "Samhällsbyggnad", field: "Bygg & fastighet",
+    age: 23, school: "KTH", program: "Samhällsbyggnad", field: "Bygg & fastighet",
     title: "Läser fjärde året", background: "Ny i Sverige för sex år sedan.",
     goals: "Exjobb och första jobb som projektledare.", experience: "Sommarjobb som byggarbetare.",
     interests: ["Arkitektur", "Klättring"], help: ["Branschkontakter", "Cv och personligt brev"],
     tags: ["Ny i Sverige"], languages: ["Svenska", "Persiska", "Engelska"], city: "Stockholm", format: "På plats",
   }),
   adept("a05", {
-    gender: "Kille", age: 24, school: "Yrkeshögskola", program: "Webbutveckling", field: "Tech",
+    age: 24, school: "Yrkeshögskola", program: "Webbutveckling", field: "Tech",
     title: "Söker första jobbet", background: "Bytte bana från bilmekaniker.",
     goals: "Junior utvecklare inom ett år.", experience: "Praktik på en webbyrå.",
     interests: ["Kod", "Bilar"], help: ["Intervjuträning", "Cv och personligt brev"],
     tags: ["Bytt bana"], languages: ["Svenska", "Turkiska"], city: "Stockholm", format: "Båda",
   }),
   adept("a06", {
-    gender: "Tjej", age: 20, school: "SU", program: "Ekonomie kandidat", field: "Marknadsföring",
+    age: 20, school: "SU", program: "Ekonomie kandidat", field: "Marknadsföring",
     title: "Läser första året", background: "Driver ett eget smyckesmärke på Instagram.",
     goals: "Jobba med varumärken och starta eget.", experience: "Säljare i klädbutik.",
     interests: ["Mode", "Sociala medier", "Foto"], help: ["Tips om extrajobb", "Mentorskap över tid"],
     tags: ["Behöver tjäna pengar nu"], languages: ["Svenska", "Arabiska"], city: "Stockholm", format: "Båda",
   }),
   adept("a07", {
-    gender: "Icke-binär", age: 22, school: "Uppsala universitet", program: "Kemi", field: "Vård & life science",
+    age: 22, school: "Uppsala universitet", program: "Kemi", field: "Vård & life science",
     title: "Läser tredje året", background: "Har autism och behöver tydliga upplägg.",
     goals: "Labbjobb inom läkemedel.", experience: "Labbassistent på institutionen.",
     interests: ["Schack", "Kod"], help: ["Studiebesök", "Cv och personligt brev"],
     tags: ["Funktionsvariation"], languages: ["Svenska", "Engelska"], city: "Uppsala", format: "Digitalt",
   }),
   adept("a08", {
-    gender: "Kille", age: 16, school: "Gymnasiet", program: "Handelsprogrammet", field: "Handel",
+    age: 16, school: "Gymnasiet", program: "Handelsprogrammet", field: "Handel",
     title: "Går första året", background: "Vill hjälpa till hemma ekonomiskt.",
     goals: "Få ett extrajobb i butik.", experience: "Sommarjobb via kommunen.",
     interests: ["Fotboll", "Gym"], help: ["Tips om extrajobb", "Cv och personligt brev"],
     tags: ["Behöver tjäna pengar nu", "Saknar kontakter i branschen"], languages: ["Svenska", "Somaliska"], city: "Stockholm", format: "På plats",
+  }),
+  adept("a09", {
+    age: 22, school: "SU", program: "Ekonomie kandidat", field: "Finans",
+    title: "Läser tredje året", background: "Första i familjen att plugga, uppvuxen i Fittja.",
+    goals: "Jobba med finans eller revision efter examen.", experience: "Extrajobb som kassör, kassör i studentkåren.",
+    interests: ["Aktier", "Löpning"], help: ["Cv och personligt brev", "Intervjuträning"],
+    tags: ["Första i familjen att plugga", "Saknar kontakter i branschen"], languages: ["Svenska", "Persiska"], city: "Stockholm", format: "Båda",
   }),
 ];
 
@@ -272,7 +279,6 @@ export const ALL_PROFILES: Profile[] = [...MENTORS, ...ADEPTS];
 
 export const EXAMPLE_PROFILE: Omit<Profile, "id"> = {
   role: "adept",
-  gender: "Kille",
   age: 23,
   school: "HHS",
   program: "Business & Economics",

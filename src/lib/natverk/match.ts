@@ -1,10 +1,9 @@
 // Matchning: deterministisk poäng med förklaring, så att samma profil alltid får samma 8 förslag.
 import type { Field, MatchReason, NetworkEvent, Profile, Restriction, Suggestion } from "./types";
 
-/** Anonym profilrad, t.ex. "Kille, 23, HHS, finans". Inga namn, inga bilder. */
-export function headline(p: Pick<Profile, "gender" | "age" | "school" | "field">): string {
-  const parts = [p.gender === "Vill inte ange" ? null : p.gender, String(p.age), p.school, p.field.toLowerCase()];
-  return parts.filter(Boolean).join(", ");
+/** Anonym profilrad, t.ex. "23, HHS, finans". Inga namn, inget kön, inga bilder. */
+export function headline(p: Pick<Profile, "age" | "school" | "field">): string {
+  return [String(p.age), p.school, p.field.toLowerCase()].join(", ");
 }
 
 const RELATED: Partial<Record<Field, Field[]>> = {

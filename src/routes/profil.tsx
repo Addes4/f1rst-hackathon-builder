@@ -11,7 +11,6 @@ import {
   SCHOOLS,
   type BackgroundTag,
   type Field,
-  type Gender,
   type Help,
   type MeetFormat,
   type Profile,
@@ -27,7 +26,6 @@ type Draft = Omit<Profile, "id">;
 
 const EMPTY_DRAFT: Draft = {
   role: "adept",
-  gender: "Vill inte ange",
   age: 20,
   school: "HHS",
   program: "",
@@ -121,14 +119,7 @@ function ProfilePage() {
           </div>
         </fieldset>
 
-        <div className="grid gap-5 sm:grid-cols-3">
-          <FieldLabel id="gender" label="Kön">
-            <select id="gender" className={inputClass} value={draft.gender} onChange={(e) => set("gender", e.target.value as Gender)}>
-              {(["Kille", "Tjej", "Icke-binär", "Vill inte ange"] as Gender[]).map((g) => (
-                <option key={g}>{g}</option>
-              ))}
-            </select>
-          </FieldLabel>
+        <div className="grid gap-5 sm:grid-cols-2">
           <FieldLabel id="age" label="Ålder">
             <input id="age" type="number" min={15} max={80} className={inputClass} value={draft.age} onChange={(e) => set("age", Number(e.target.value))} />
           </FieldLabel>

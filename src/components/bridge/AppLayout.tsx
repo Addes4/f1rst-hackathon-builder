@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
 import {
   Bell,
@@ -77,11 +77,21 @@ function Shell({ path, children }: { path: string; children: ReactNode }) {
   const b = useBridge();
   const navigate = useNavigate();
   const [open, setOpen] = useState(false);
+  // Direktlänk till programansvarigs sidor växlar rollen, så att menyn alltid stämmer.
+  const switching = useRef(false);
+  useEffect(() => {
+    if (switching.current) {
+      if (!path.startsWith("/admin") || b.role === "admin") switching.current = false;
+      return;
+    }
+    if (b.hydrated && path.startsWith("/admin") && b.role !== "admin") b.set("role", "admin");
+  }, [b.hydrated, path, b.role]);
   const me = b.role === "adept" ? b.person(b.adeptId) : b.role === "mentor" ? b.person(b.mentorId) : undefined;
   const ini = core.SEED.initiatives.find((i) => i.id === b.initiativeId);
   const myNotices = b.notices.filter((n) => n.to === (b.role === "adept" ? b.adeptId : b.role === "mentor" ? b.mentorId : b.role === "initiativ" ? b.initiativeId : "admin") || n.to === "alla");
 
   const switchRole = (r: Role) => {
+    switching.current = true;
     b.set("role", r);
     setOpen(false);
     navigate({ to: r === "admin" ? "/admin" : "/oversikt" });

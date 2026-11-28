@@ -30,8 +30,14 @@ function ChecksPage() {
         <h1 className="text-3xl font-bold text-foreground sm:text-4xl">Kontroller</h1>
         <p className="max-w-2xl text-lg text-muted-foreground">
           Varje regel kontrolleras mot den aktuella fördelningen och visas som klarad eller ej
-          klarad.
+          klarad. Kontrollerna är generella: ändra data under Erbjud tid eller Boka så körs de igen.
         </p>
+        {allocation.checks.length > 0 && (
+          <p className="text-xl font-bold text-foreground" aria-live="polite">
+            {allocation.checks.filter((c) => c.passed).length} av {allocation.checks.length} kontroller
+            klarar
+          </p>
+        )}
       </section>
 
       {allocation.checks.length > 0 ? (
@@ -46,7 +52,10 @@ function ChecksPage() {
               }}
             >
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <h2 className="text-lg font-bold text-foreground">{check.title}</h2>
+                <div>
+                  <p className="text-sm font-bold text-muted-foreground">{check.rule}</p>
+                  <h2 className="text-lg font-bold text-foreground">{check.title}</h2>
+                </div>
                 <span
                   className="rounded-lg px-3 py-1 text-sm font-bold"
                   style={{
@@ -57,7 +66,11 @@ function ChecksPage() {
                   {check.passed ? "Klarar" : "Klarar inte"}
                 </span>
               </div>
-              <p className="mt-2 text-base text-foreground">{check.explanation}</p>
+              <ul className="mt-2 list-disc space-y-1 pl-5 text-base text-foreground">
+                {check.details.map((d) => (
+                  <li key={d}>{d}</li>
+                ))}
+              </ul>
             </li>
           ))}
         </ul>

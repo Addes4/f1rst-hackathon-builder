@@ -1,14 +1,16 @@
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import {
   allocate,
+  cancellationDiff,
   INITIAL_EMPLOYEES,
   INITIAL_INITIATIVES,
   type AllocationResult,
+  type CancellationDiff,
   type EmployeeOffer,
   type InitiativeRequest,
 } from "@/engine";
 
-const STORAGE_KEY = "kontaktbanken_state_v1";
+const STORAGE_KEY = "kontaktbanken_state_v2";
 
 interface StoredState {
   employees: EmployeeOffer[];
@@ -25,10 +27,7 @@ interface KontaktbankenContextValue {
   runAllocation: () => void;
   addEmployeeOffer: (offer: Omit<EmployeeOffer, "id">) => EmployeeOffer;
   addInitiativeRequest: (request: Omit<InitiativeRequest, "id">) => InitiativeRequest;
-  cancelEmployeeForMarch: (employeeId: string) => {
-    before: AllocationResult;
-    after: AllocationResult;
-  };
+  cancelEmployeeForMarch: (employeeId: string) => CancellationDiff;
   restoreEmployeeForMarch: (employeeId: string) => void;
 }
 
@@ -96,13 +95,11 @@ export function KontaktbankenProvider({ children }: { children: ReactNode }) {
   };
 
   const cancelEmployeeForMarch = (employeeId: string) => {
-    const before = allocate({ employees, initiatives, cancelledEmployeeIds });
-    const nextCancelled = cancelledEmployeeIds.includes(employeeId)
-      ? cancelledEmployeeIds
-      : [...cancelledEmployeeIds, employeeId];
-    setCancelledEmployeeIds(nextCancelled);
-    const after = allocate({ employees, initiatives, cancelledEmployeeIds: nextCancelled });
-    return { before, after };
+    const diff = cancellationDiff({ employees, initiatives, cancelledEmployeeIds }, employeeId);
+    if (!cancelledEmployeeIds.includes(employeeId)) {
+      setCancelledEmployeeIds([...cancelledEmployeeIds, employeeId]);
+    }
+    return diff;
   };
 
   const restoreEmployeeForMarch = (employeeId: string) => {

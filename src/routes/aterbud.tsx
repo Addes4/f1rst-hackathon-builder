@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
-import type { AllocationResult } from "@/engine";
+import type { AllocationResult, Change } from "@/engine";
 import { useKontaktbanken } from "@/lib/kontaktbanken-store";
 
 export const Route = createFileRoute("/aterbud")({
@@ -28,6 +28,8 @@ interface DiffSnapshot {
   employeeLabel: string;
   before: AllocationResult;
   after: AllocationResult;
+  changes: Change[];
+  affected: string[];
 }
 
 function hoursForEmployee(result: AllocationResult, employeeId: string) {
@@ -59,12 +61,14 @@ function CancellationPage() {
 
   const handleCancel = () => {
     if (!selectedEmployee) return;
-    const { before, after } = cancelEmployeeForMarch(selectedEmployee.id);
+    const { before, after, changes, affected } = cancelEmployeeForMarch(selectedEmployee.id);
     setDiff({
       employeeId: selectedEmployee.id,
       employeeLabel: `${selectedEmployee.id} · ${selectedEmployee.companyAndRole}`,
       before,
       after,
+      changes,
+      affected,
     });
   };
 
@@ -134,6 +138,46 @@ function CancellationPage() {
               <strong>{diff.after.summary.bookedHours} h</strong> efter.
             </p>
           </div>
+
+          {diff.affected.length > 0 && (
+            <div className="space-y-3">
+              <h3 className="text-xl font-bold text-foreground">
+                Meddelanden till alla berörda ({diff.affected.length})
+              </h3>
+              <p className="text-base text-muted-foreground">
+                Redan bekräftade bokningar flyttas inte. Bara lediga timmar fördelas om.
+              </p>
+              <div className="grid gap-4 md:grid-cols-3">
+                {diff.affected.map((partyId) => {
+                  const emp = employees.find((e) => e.id === partyId);
+                  const init = initiatives.find((i) => i.id === partyId);
+                  const title = emp
+                    ? `${emp.id} · ${emp.companyAndRole}`
+                    : init
+                      ? `${init.id} · ${init.name}`
+                      : partyId;
+                  return (
+                    <article key={partyId} className="card-mint rounded-2xl p-5 space-y-2">
+                      <h4 className="text-base font-bold text-foreground">{title}</h4>
+                      <ul className="space-y-1.5">
+                        {diff.changes
+                          .filter((c) => c.partyId === partyId)
+                          .map((c) => (
+                            <li
+                              key={c.text}
+                              className={`text-sm text-foreground ${c.kind === "summary" ? "font-bold" : ""}`}
+                            >
+                              {c.kind === "removed" ? "− " : c.kind === "added" ? "+ " : ""}
+                              {c.text}
+                            </li>
+                          ))}
+                      </ul>
+                    </article>
+                  );
+                })}
+              </div>
+            </div>
+          )}
 
           <div className="grid gap-5 md:grid-cols-2">
             <div className="rounded-2xl border border-border bg-card p-5 space-y-3">

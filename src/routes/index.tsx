@@ -33,7 +33,7 @@ function AllocationPage() {
     { label: "Erbjudna timmar", value: `${allocation.summary.offeredHours} h`, tone: "card-mint" },
     { label: "Önskade timmar", value: `${allocation.summary.requestedHours} h`, tone: "card-yellow" },
     { label: "Bokade timmar", value: `${allocation.summary.bookedHours} h`, tone: "card-blue" },
-    { label: "Timmar utan match", value: `${allocation.summary.unmatchedHours} h`, tone: "card-lilac" },
+    { label: "Önskade timmar som saknas", value: `${allocation.summary.unmatchedHours} h`, tone: "card-lilac" },
   ];
 
   return (
@@ -55,8 +55,8 @@ function AllocationPage() {
           </button>
           <p aria-live="polite" className="text-sm text-muted-foreground">
             {lastRunAt
-              ? `Senast körd kl. ${lastRunAt} (läser från src/engine/index.ts).`
-              : "Läser direkt från fördelningsmotorn i src/engine/index.ts."}
+              ? `Senast körd kl. ${lastRunAt}. Samma data ger alltid samma fördelning.`
+              : "Fördelningen följer säkerhets- och fördelningsreglerna under Regler."}
           </p>
         </div>
       </section>
@@ -68,6 +68,11 @@ function AllocationPage() {
             <p className="mt-2 text-3xl font-bold text-foreground">{kpi.value}</p>
           </div>
         ))}
+        <p className="col-span-2 text-base text-muted-foreground lg:col-span-4">
+          Av den erbjudna tiden passar <strong>{allocation.summary.noMatchHours} h</strong> inget
+          initiativ (fel tid eller innehåll), och <strong>{allocation.summary.reserveHours} h</strong>{" "}
+          ligger i reserv och används automatiskt vid återbud.
+        </p>
       </section>
 
       <section aria-labelledby="initiativ-rubrik" className="space-y-4">
@@ -131,6 +136,14 @@ function AllocationPage() {
                         <p className="text-sm text-muted-foreground">
                           {booking.meetingType} · {booking.dayAndTime} · {booking.format}
                         </p>
+                        {booking.warnings.map((w) => (
+                          <p
+                            key={w}
+                            className="rounded-md border border-border bg-[var(--status-fail-bg)] px-2.5 py-1.5 text-sm font-bold text-foreground"
+                          >
+                            ⚠ {w}
+                          </p>
+                        ))}
                         {booking.safetyNotes.length > 0 && (
                           <div className="flex flex-wrap gap-1.5">
                             {booking.safetyNotes.map((note) => (
@@ -151,6 +164,18 @@ function AllocationPage() {
                     Inga bokningar ännu.
                   </p>
                 )}
+
+                {receivedHours < init.requestedHours &&
+                  (allocation.initiativeNotes[init.id]?.length ?? 0) > 0 && (
+                    <div className="rounded-xl bg-card/80 p-3.5 border border-border space-y-1.5">
+                      <p className="text-sm font-bold text-foreground">
+                        Varför inte {init.requestedHours - receivedHours} h till?
+                      </p>
+                      <ul className="list-disc space-y-1 pl-5 text-sm text-foreground/90">
+                        {allocation.initiativeNotes[init.id]?.map((note) => <li key={note}>{note}</li>)}
+                      </ul>
+                    </div>
+                  )}
               </article>
             );
           })}
@@ -203,7 +228,13 @@ function AllocationPage() {
               <li key={item.id} className="card-yellow rounded-2xl p-5 space-y-1.5">
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
                   <h3 className="text-lg font-bold text-foreground">{item.targetName}</h3>
-                  <span className="text-sm font-bold text-foreground">{item.hours} h ej fördelat</span>
+                  <span className="rounded-lg bg-card px-3 py-1 text-sm font-bold text-foreground border border-border">
+                    {item.status === "saknas"
+                      ? `Saknar ${item.hours} h`
+                      : item.status === "reserv"
+                        ? `${item.hours} h i reserv`
+                        : `${item.hours} h utan match`}
+                  </span>
                 </div>
                 <p className="text-base text-foreground">
                   <strong>Varför:</strong> {item.reason}

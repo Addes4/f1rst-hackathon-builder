@@ -1,3 +1,5 @@
+import type { Change, Session, Window } from "./core/types";
+
 export type MeetingType =
   | "Intervjuträning"
   | "Granska cv"
@@ -17,8 +19,11 @@ export interface EmployeeOffer {
   hours: number;
   availability: string;
   format: FormatOption;
-  maxGroupSize: number;
+  /** Max antal unga per tillfälle. null = ingen gräns. */
+  maxGroupSize: number | null;
   hasVenue: boolean;
+  /** Strukturerade pass. Saknas de tolkas `availability` automatiskt. */
+  sessions?: Session[];
 }
 
 export interface InitiativeRequest {
@@ -26,6 +31,7 @@ export interface InitiativeRequest {
   name: string;
   ageRange: string;
   minAge: number;
+  maxAge?: number;
   youthCount: number;
   needs: MeetingType[];
   needsDescription: string;
@@ -33,6 +39,8 @@ export interface InitiativeRequest {
   requestedHours: number;
   receivedTimeLastMonth: boolean;
   bookedBy: "Initiativ" | "Ung själv (18+)";
+  /** Strukturerade tider. Saknas de tolkas `availability` automatiskt. */
+  windows?: Window[];
 }
 
 export interface Booking {
@@ -43,13 +51,16 @@ export interface Booking {
   initiativeName: string;
   meetingType: MeetingType;
   dayAndTime: string;
-  format: "På plats" | "Digitalt";
+  format: FormatOption;
   hours: number;
   safetyNotes: string[];
+  warnings: string[];
 }
 
 export interface UnallocatedItem {
   id: string;
+  kind: "initiativ" | "medarbetare";
+  status: "saknas" | "reserv" | "utan match";
   targetName: string;
   hours: number;
   reason: string;
@@ -59,15 +70,22 @@ export interface UnallocatedItem {
 export interface AllocationCheck {
   id: string;
   title: string;
+  rule: string;
   passed: boolean;
   explanation: string;
+  details: string[];
 }
 
 export interface AllocationSummary {
   offeredHours: number;
   requestedHours: number;
   bookedHours: number;
+  /** Önskade timmar som inte kunde mötas. */
   unmatchedHours: number;
+  /** Erbjudna timmar som inget initiativ kan använda. */
+  noMatchHours: number;
+  /** Erbjudna timmar som passar någon men inte behövs nu – reserv vid återbud. */
+  reserveHours: number;
 }
 
 export interface AllocationResult {
@@ -75,10 +93,20 @@ export interface AllocationResult {
   bookings: Booking[];
   unallocated: UnallocatedItem[];
   checks: AllocationCheck[];
+  /** Varför ett initiativ inte fick allt det bad om. */
+  initiativeNotes: Record<string, string[]>;
 }
 
 export interface AllocationInput {
   employees: EmployeeOffer[];
   initiatives: InitiativeRequest[];
   cancelledEmployeeIds?: string[];
+}
+
+export interface CancellationDiff {
+  before: AllocationResult;
+  after: AllocationResult;
+  /** Ett meddelande per berörd part: vad som ställts in, vad som är nytt och hur det ser ut nu. */
+  changes: Change[];
+  affected: string[];
 }

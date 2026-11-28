@@ -1,10 +1,9 @@
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import { DEMO_ADEPTS, DEMO_MENTORS } from "./demo";
-import { SEED_EVENTS } from "./events";
 import { explain, groupMatch, type GroupResult } from "./match";
 import { buildOfficial, EMPTY_OVERRIDES, type OfficialOverrides, type OfficialState } from "./official";
 import { buildPlan } from "./plan";
-import type { AvatarConfig, EventSignup, Feedback, MatchExplanation, MentorshipPlan, NetworkEvent, Notice, Person, Role, Weights } from "./types";
+import type { AvatarConfig, Feedback, MatchExplanation, MentorshipPlan, Notice, Person, Role, Weights } from "./types";
 import { DEFAULT_WEIGHTS } from "./types";
 
 const KEY = "bridge_v1";
@@ -33,8 +32,6 @@ interface State {
   feedback: Record<string, Feedback[]>;
   notices: Notice[];
   networkBookings: { id: string; employeeId: string; initiativeId: string; hours: number; participants: number; by: string }[];
-  createdEvents: NetworkEvent[];
-  eventSignups: Record<string, EventSignup[]>;
 }
 
 const INITIAL: State = {
@@ -51,8 +48,6 @@ const INITIAL: State = {
   feedback: {},
   notices: [],
   networkBookings: [],
-  createdEvents: [],
-  eventSignups: {},
 };
 
 export const EMPTY_PLAN_STATE: PlanState = { saved: {}, custom: {}, edits: {}, done: {}, lessons: "" };
@@ -60,7 +55,6 @@ export const EMPTY_PLAN_STATE: PlanState = { saved: {}, custom: {}, edits: {}, d
 interface Ctx extends State {
   hydrated: boolean;
   official: OfficialState;
-  events: NetworkEvent[];
   adepts: Person[];
   mentors: Person[];
   person: (id: string) => Person | undefined;
@@ -101,7 +95,6 @@ export function BridgeProvider({ children }: { children: ReactNode }) {
   }, [state, hydrated]);
 
   const official = useMemo(() => buildOfficial(state.overrides), [state.overrides]);
-  const events = useMemo(() => [...SEED_EVENTS, ...state.createdEvents], [state.createdEvents]);
 
   const withEdits = (p: Person): Person => ({ ...p, ...(state.profiles[p.id] ?? {}), avatar: state.avatars[p.id] ?? p.avatar }) as Person;
   const adepts = useMemo(() => DEMO_ADEPTS.map(withEdits), [state.profiles, state.avatars]);
@@ -119,7 +112,6 @@ export function BridgeProvider({ children }: { children: ReactNode }) {
     ...state,
     hydrated,
     official,
-    events,
     adepts,
     mentors,
     person,

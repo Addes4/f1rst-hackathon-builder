@@ -6,6 +6,7 @@ import {
   ClipboardCheck,
   LayoutDashboard,
   Link2,
+  MapPin,
   Menu,
   Network,
   RotateCcw,
@@ -26,6 +27,7 @@ const NAV: Record<Role, { to: string; label: string; icon: typeof LayoutDashboar
     { to: "/matchning", label: "Min matchning", icon: Link2 },
     { to: "/resa", label: "Min mentorskapsresa", icon: RouteIcon },
     { to: "/natverket", label: "Nätverket", icon: Network },
+    { to: "/evenemang", label: "Evenemang", icon: MapPin },
     { to: "/bokningar", label: "Bokningar", icon: CalendarDays },
     { to: "/profil", label: "Min profil", icon: UserRound },
   ],
@@ -34,11 +36,13 @@ const NAV: Record<Role, { to: string; label: string; icon: typeof LayoutDashboar
     { to: "/matchning", label: "Min adept", icon: Link2 },
     { to: "/resa", label: "Mentorskapsresa", icon: RouteIcon },
     { to: "/natverket", label: "Nätverket", icon: Network },
+    { to: "/evenemang", label: "Evenemang", icon: MapPin },
     { to: "/profil", label: "Min profil", icon: UserRound },
   ],
   initiativ: [
     { to: "/oversikt", label: "Översikt", icon: LayoutDashboard },
     { to: "/natverket", label: "Nätverket", icon: Network },
+    { to: "/evenemang", label: "Evenemang", icon: MapPin },
     { to: "/bokningar", label: "Bokningar", icon: CalendarDays },
   ],
   admin: [
@@ -47,6 +51,7 @@ const NAV: Record<Role, { to: string; label: string; icon: typeof LayoutDashboar
     { to: "/admin/testcenter", label: "Testcenter", icon: ClipboardCheck },
     { to: "/admin/aterbud", label: "Återbud", icon: Shuffle },
     { to: "/natverket", label: "Nätverket", icon: Network },
+    { to: "/evenemang", label: "Evenemang", icon: MapPin },
   ],
 };
 

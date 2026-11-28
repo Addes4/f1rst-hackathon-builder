@@ -67,6 +67,8 @@ export interface Person {
   maxHours?: number;
   activities?: string[];
   verified?: boolean;
+  /** Skola, används bara för evenemang som är öppna för en viss skola. */
+  school?: string;
   avatar: AvatarConfig;
 }
 
@@ -131,4 +133,36 @@ export interface Notice {
   to: string;
   text: string;
   at: string;
+}
+
+export type Restriction =
+  | { kind: "alla" }
+  | { kind: "skola"; school: string }
+  | { kind: "alder"; min: number; max: number }
+  | { kind: "roll"; role: "adept" | "mentor" };
+
+export interface NetworkEvent {
+  id: string;
+  title: string;
+  organizer: string;
+  description: string;
+  date: string;
+  time: string;
+  place: string;
+  lat: number;
+  lng: number;
+  capacity: number;
+  /** Platser som redan var tagna innan demon startade. */
+  takenSeats: number;
+  restriction: Restriction;
+  createdByMe?: boolean;
+}
+
+export type SignupStatus = "anmäld" | "reserv";
+
+export interface EventSignup {
+  /** Personens eller initiativets id. */
+  by: string;
+  participants: number;
+  status: SignupStatus;
 }

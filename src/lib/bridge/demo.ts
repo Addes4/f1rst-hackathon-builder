@@ -87,7 +87,7 @@ export const DEMO_MENTORS: Person[] = [
 
 export const DEMO_ADEPTS: Person[] = [
   {
-    id: "A1", anonId: "A-8R3", role: "adept", name: "Amir Nasser", age: 22,
+    id: "A1", school: "KTH", anonId: "A-8R3", role: "adept", name: "Amir Nasser", age: 22,
     description: "Driven och nyfiken. Bygger egna appar på fritiden och tränar på gym fyra dagar i veckan.",
     education: "Läser industriell ekonomi, tredje året", experience: "Sommarjobb på lager, ordförande i en studentförening för entreprenörskap.",
     ambitions: "Vill arbeta inom consulting och på sikt starta ett eget tekniskt bolag.", careerGoals: "Sommarpraktik på en konsultfirma och ett första jobb inom strategi.",
@@ -99,7 +99,7 @@ export const DEMO_ADEPTS: Person[] = [
     avatar: { shape: 3, palette: 0, expression: 0, pattern: 2, background: 1, detail: 2, accessory: 1, style: 0 },
   },
   {
-    id: "A2", anonId: "A-2M6", role: "adept", name: "Sara Lund", age: 21,
+    id: "A2", school: "HHS", anonId: "A-2M6", role: "adept", name: "Sara Lund", age: 21,
     description: "Tävlingsinriktad och social. Spelar padel och följer börsen sedan gymnasiet.",
     education: "Läser Business & Economics, andra året", experience: "Kassör i studentkåren, extrajobb i café.",
     ambitions: "Arbeta inom investment banking.", careerGoals: "Få en sommarpraktik inom bank nästa år.",
@@ -112,7 +112,7 @@ export const DEMO_ADEPTS: Person[] = [
     avatar: { shape: 0, palette: 6, expression: 2, pattern: 1, background: 2, detail: 3, accessory: 0, style: 1 },
   },
   {
-    id: "A3", anonId: "A-6P1", role: "adept", name: "Leo Karlsson", age: 23,
+    id: "A3", school: "SU", anonId: "A-6P1", role: "adept", name: "Leo Karlsson", age: 23,
     description: "Lugn och noggrann. Spelar fotboll i korpen och läser om ekonomi.",
     education: "Läser ekonomie kandidat, tredje året", experience: "Extrajobb som kassör, söker nytt jobb.",
     ambitions: "Arbeta med finans eller revision.", careerGoals: "Hitta ett betalt extrajobb nu och en trainee-plats efter examen.",
@@ -124,7 +124,7 @@ export const DEMO_ADEPTS: Person[] = [
     avatar: { shape: 4, palette: 1, expression: 3, pattern: 0, background: 0, detail: 1, accessory: 3, style: 0 },
   },
   {
-    id: "A4", anonId: "A-1N9", role: "adept", name: "Noor Ali", age: 19,
+    id: "A4", school: "Gymnasiet", anonId: "A-1N9", role: "adept", name: "Noor Ali", age: 19,
     description: "Gillar att argumentera och läser mycket. Spelar basket i en förening.",
     education: "Tar studenten i vår, samhällsprogrammet", experience: "Ledare i en debattklubb, extrajobb på restaurang.",
     ambitions: "Bli jurist.", careerGoals: "Komma in på juristprogrammet.",
@@ -136,7 +136,7 @@ export const DEMO_ADEPTS: Person[] = [
     avatar: { shape: 1, palette: 5, expression: 1, pattern: 3, background: 4, detail: 0, accessory: 2, style: 2 },
   },
   {
-    id: "A5", anonId: "A-5J4", role: "adept", name: "Elias Holm", age: 20,
+    id: "A5", school: "Yrkeshögskola", anonId: "A-5J4", role: "adept", name: "Elias Holm", age: 20,
     description: "Kreativ och tålmodig. Har dyslexi och föredrar att läsa saker i förväg.",
     education: "Yrkeshögskola, webbutveckling", experience: "Praktik på en webbyrå, egna kodprojekt.",
     ambitions: "Bli utvecklare.", careerGoals: "Få ett juniorjobb som utvecklare inom ett år.",
@@ -149,7 +149,7 @@ export const DEMO_ADEPTS: Person[] = [
     avatar: { shape: 2, palette: 2, expression: 4, pattern: 4, background: 3, detail: 4, accessory: 4, style: 0 },
   },
   {
-    id: "A6", anonId: "A-9C2", role: "adept", name: "Maja Ström", age: 24,
+    id: "A6", school: "Karolinska institutet", anonId: "A-9C2", role: "adept", name: "Maja Ström", age: 24,
     description: "Energisk och omtänksam. Tränar mycket och drömmer om att starta något eget.",
     education: "Läser till sjuksköterska, andra året", experience: "Undersköterska på sommaren.",
     ambitions: "Arbeta inom vården och kanske starta ett eget hälsoföretag.", careerGoals: "Specialistsjuksköterska och egen verksamhet.",
@@ -162,7 +162,7 @@ export const DEMO_ADEPTS: Person[] = [
     avatar: { shape: 5, palette: 4, expression: 2, pattern: 1, background: 5, detail: 3, accessory: 0, style: 1 },
   },
   {
-    id: "A7", anonId: "A-3W8", role: "adept", name: "Yusuf Omar", age: 22,
+    id: "A7", school: "Konstfack", anonId: "A-3W8", role: "adept", name: "Yusuf Omar", age: 22,
     description: "Formgivare i själen. Jobbar kvällar på restaurang och har bara förmiddagar lediga.",
     education: "Läser grafisk design", experience: "Frilansuppdrag med logotyper, kvällsjobb på restaurang.",
     ambitions: "Arbeta med digitala produkter och starta en egen designstudio.", careerGoals: "Praktik på en produktbyrå.",
@@ -174,7 +174,7 @@ export const DEMO_ADEPTS: Person[] = [
     avatar: { shape: 0, palette: 7, expression: 5, pattern: 2, background: 1, detail: 1, accessory: 1, style: 2 },
   },
   {
-    id: "A8", anonId: "A-7B5", role: "adept", name: "Ida Svensson", age: 17,
+    id: "A8", school: "Gymnasiet", anonId: "A-7B5", role: "adept", name: "Ida Svensson", age: 17,
     description: "Kodar på fritiden och leder en kodklubb för yngre.",
     education: "Går teknikprogrammet, tredje året", experience: "Ledare i kodklubb.",
     ambitions: "Plugga datateknik.", careerGoals: "Ett första extrajobb inom IT.",

@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as BokningarRouteImport } from './routes/bokningar'
+import { Route as EvenemangRouteImport } from './routes/evenemang'
 import { Route as MatchningRouteImport } from './routes/matchning'
 import { Route as NatverketRouteImport } from './routes/natverket'
 import { Route as OversiktRouteImport } from './routes/oversikt'
@@ -29,6 +30,11 @@ const IndexRoute = IndexRouteImport.update({
 const BokningarRoute = BokningarRouteImport.update({
   id: '/bokningar',
   path: '/bokningar',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EvenemangRoute = EvenemangRouteImport.update({
+  id: '/evenemang',
+  path: '/evenemang',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MatchningRoute = MatchningRouteImport.update({
@@ -80,6 +86,7 @@ const AdminTestcenterRoute = AdminTestcenterRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/bokningar': typeof BokningarRoute
+  '/evenemang': typeof EvenemangRoute
   '/matchning': typeof MatchningRoute
   '/natverket': typeof NatverketRoute
   '/oversikt': typeof OversiktRoute
@@ -93,6 +100,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/bokningar': typeof BokningarRoute
+  '/evenemang': typeof EvenemangRoute
   '/matchning': typeof MatchningRoute
   '/natverket': typeof NatverketRoute
   '/oversikt': typeof OversiktRoute
@@ -107,6 +115,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/bokningar': typeof BokningarRoute
+  '/evenemang': typeof EvenemangRoute
   '/matchning': typeof MatchningRoute
   '/natverket': typeof NatverketRoute
   '/oversikt': typeof OversiktRoute
@@ -122,6 +131,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/bokningar'
+    | '/evenemang'
     | '/matchning'
     | '/natverket'
     | '/oversikt'
@@ -135,6 +145,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/bokningar'
+    | '/evenemang'
     | '/matchning'
     | '/natverket'
     | '/oversikt'
@@ -148,6 +159,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/bokningar'
+    | '/evenemang'
     | '/matchning'
     | '/natverket'
     | '/oversikt'
@@ -162,6 +174,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   BokningarRoute: typeof BokningarRoute
+  EvenemangRoute: typeof EvenemangRoute
   MatchningRoute: typeof MatchningRoute
   NatverketRoute: typeof NatverketRoute
   OversiktRoute: typeof OversiktRoute
@@ -187,6 +200,13 @@ declare module '@tanstack/react-router' {
       path: '/bokningar'
       fullPath: '/bokningar'
       preLoaderRoute: typeof BokningarRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/evenemang': {
+      id: '/evenemang'
+      path: '/evenemang'
+      fullPath: '/evenemang'
+      preLoaderRoute: typeof EvenemangRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/matchning': {
@@ -258,6 +278,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   BokningarRoute: BokningarRoute,
+  EvenemangRoute: EvenemangRoute,
   MatchningRoute: MatchningRoute,
   NatverketRoute: NatverketRoute,
   OversiktRoute: OversiktRoute,

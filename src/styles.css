@@ -83,55 +83,55 @@
   --color-status-fail: var(--status-fail);
   --color-status-fail-bg: var(--status-fail-bg);
   --font-sans: "Inter", system-ui, -apple-system, sans-serif;
-  --font-display: "Inter", system-ui, -apple-system, sans-serif;
+  --font-display: "Manrope", "Inter", system-ui, sans-serif;
 }
 
 :root {
-  --radius: 0.75rem;
-  --background: oklch(0.985 0 0);
-  --foreground: oklch(0.18 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.18 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.18 0 0);
-  --primary: oklch(0.2 0 0);
-  --primary-foreground: oklch(0.99 0 0);
-  --secondary: oklch(0.955 0 0);
-  --secondary-foreground: oklch(0.2 0 0);
-  --muted: oklch(0.965 0 0);
-  --muted-foreground: oklch(0.46 0 0);
-  --accent: oklch(0.95 0 0);
-  --accent-foreground: oklch(0.2 0 0);
-  --destructive: oklch(0.5 0.16 25);
-  --destructive-foreground: oklch(0.99 0 0);
-  --border: oklch(0.9 0 0);
-  --input: oklch(0.84 0 0);
-  --ring: oklch(0.35 0 0);
-  --chart-1: oklch(0.3 0 0);
-  --chart-2: oklch(0.5 0 0);
-  --chart-3: oklch(0.65 0 0);
-  --chart-4: oklch(0.78 0 0);
-  --chart-5: oklch(0.88 0 0);
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.18 0 0);
-  --sidebar-primary: oklch(0.2 0 0);
-  --sidebar-primary-foreground: oklch(0.99 0 0);
-  --sidebar-accent: oklch(0.95 0 0);
-  --sidebar-accent-foreground: oklch(0.2 0 0);
-  --sidebar-border: oklch(0.9 0 0);
-  --sidebar-ring: oklch(0.35 0 0);
-  --pastel-mint: oklch(1 0 0);
-  --pastel-mint-border: oklch(0.9 0 0);
-  --pastel-yellow: oklch(1 0 0);
-  --pastel-yellow-border: oklch(0.9 0 0);
-  --pastel-blue: oklch(1 0 0);
-  --pastel-blue-border: oklch(0.9 0 0);
-  --pastel-lilac: oklch(1 0 0);
-  --pastel-lilac-border: oklch(0.9 0 0);
-  --status-pass: oklch(0.42 0.07 155);
-  --status-pass-bg: oklch(0.97 0.012 155);
-  --status-fail: oklch(0.5 0.16 25);
-  --status-fail-bg: oklch(0.97 0.012 25);
+  --radius: 0.625rem;
+  --background: #F8F9F6;
+  --foreground: #17231E;
+  --card: #FFFFFF;
+  --card-foreground: #17231E;
+  --popover: #FFFFFF;
+  --popover-foreground: #17231E;
+  --primary: #173D32;
+  --primary-foreground: #F8F9F6;
+  --secondary: #DDECE2;
+  --secondary-foreground: #173D32;
+  --muted: #EEF1EC;
+  --muted-foreground: #68756E;
+  --accent: #D5ED9F;
+  --accent-foreground: #17231E;
+  --destructive: #B3412E;
+  --destructive-foreground: #FFFFFF;
+  --border: #E2E7E0;
+  --input: #D0D8D0;
+  --ring: #173D32;
+  --chart-1: #173D32;
+  --chart-2: #2E6F68;
+  --chart-3: #9CC77A;
+  --chart-4: #D5ED9F;
+  --chart-5: #DDECE2;
+  --sidebar: #FFFFFF;
+  --sidebar-foreground: #17231E;
+  --sidebar-primary: #173D32;
+  --sidebar-primary-foreground: #F8F9F6;
+  --sidebar-accent: #EEF1EC;
+  --sidebar-accent-foreground: #17231E;
+  --sidebar-border: #E2E7E0;
+  --sidebar-ring: #173D32;
+  --pastel-mint: #FFFFFF;
+  --pastel-mint-border: #E2E7E0;
+  --pastel-yellow: #FFFFFF;
+  --pastel-yellow-border: #E2E7E0;
+  --pastel-blue: #FFFFFF;
+  --pastel-blue-border: #E2E7E0;
+  --pastel-lilac: #FFFFFF;
+  --pastel-lilac-border: #E2E7E0;
+  --status-pass: #2F6B4F;
+  --status-pass-bg: #EAF4EC;
+  --status-fail: #B3412E;
+  --status-fail-bg: #FBEDEA;
 }
 
 .dark {
@@ -190,8 +190,8 @@
 
   h1, h2, h3, h4 {
     font-family: var(--font-display);
-    letter-spacing: -0.02em;
-    font-weight: 600;
+    letter-spacing: -0.025em;
+    font-weight: 700;
   }
 
   :focus-visible {
@@ -268,4 +268,26 @@
 /* Gråskala så att kartan inte konkurrerar med innehållet */
 .leaflet-tile-pane {
   filter: grayscale(1) contrast(0.92) brightness(1.04);
+}
+
+/* Bridge */
+@keyframes bridge-draw {
+  from { stroke-dashoffset: 240; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes bridge-pop {
+  from { opacity: 0; transform: scale(0.85); }
+  to { opacity: 1; transform: scale(1); }
+}
+.bridge-line {
+  stroke-dasharray: 240;
+  animation: bridge-draw 1.6s ease-out forwards;
+}
+.bridge-node {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: bridge-pop 0.5s ease-out both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .bridge-line, .bridge-node { animation: none; stroke-dasharray: none; }
 }

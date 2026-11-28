@@ -10,30 +10,40 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as EventRouteImport } from './routes/event'
-import { Route as ForetagRouteImport } from './routes/foretag'
-import { Route as MatchningarRouteImport } from './routes/matchningar'
+import { Route as BokningarRouteImport } from './routes/bokningar'
+import { Route as MatchningRouteImport } from './routes/matchning'
+import { Route as NatverketRouteImport } from './routes/natverket'
+import { Route as OversiktRouteImport } from './routes/oversikt'
 import { Route as ProfilRouteImport } from './routes/profil'
-import { Route as TilldelningRouteImport } from './routes/tilldelning'
+import { Route as ResaRouteImport } from './routes/resa'
+import { Route as AdminIndexRouteImport } from './routes/admin.index'
+import { Route as AdminAterbudRouteImport } from './routes/admin.aterbud'
+import { Route as AdminMatchningRouteImport } from './routes/admin.matchning'
+import { Route as AdminTestcenterRouteImport } from './routes/admin.testcenter'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const EventRoute = EventRouteImport.update({
-  id: '/event',
-  path: '/event',
+const BokningarRoute = BokningarRouteImport.update({
+  id: '/bokningar',
+  path: '/bokningar',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ForetagRoute = ForetagRouteImport.update({
-  id: '/foretag',
-  path: '/foretag',
+const MatchningRoute = MatchningRouteImport.update({
+  id: '/matchning',
+  path: '/matchning',
   getParentRoute: () => rootRouteImport,
 } as any)
-const MatchningarRoute = MatchningarRouteImport.update({
-  id: '/matchningar',
-  path: '/matchningar',
+const NatverketRoute = NatverketRouteImport.update({
+  id: '/natverket',
+  path: '/natverket',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OversiktRoute = OversiktRouteImport.update({
+  id: '/oversikt',
+  path: '/oversikt',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ProfilRoute = ProfilRouteImport.update({
@@ -41,60 +51,126 @@ const ProfilRoute = ProfilRouteImport.update({
   path: '/profil',
   getParentRoute: () => rootRouteImport,
 } as any)
-const TilldelningRoute = TilldelningRouteImport.update({
-  id: '/tilldelning',
-  path: '/tilldelning',
+const ResaRoute = ResaRouteImport.update({
+  id: '/resa',
+  path: '/resa',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminIndexRoute = AdminIndexRouteImport.update({
+  id: '/admin/',
+  path: '/admin/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminAterbudRoute = AdminAterbudRouteImport.update({
+  id: '/admin/aterbud',
+  path: '/admin/aterbud',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminMatchningRoute = AdminMatchningRouteImport.update({
+  id: '/admin/matchning',
+  path: '/admin/matchning',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminTestcenterRoute = AdminTestcenterRouteImport.update({
+  id: '/admin/testcenter',
+  path: '/admin/testcenter',
   getParentRoute: () => rootRouteImport,
 } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/event': typeof EventRoute
-  '/foretag': typeof ForetagRoute
-  '/matchningar': typeof MatchningarRoute
+  '/bokningar': typeof BokningarRoute
+  '/matchning': typeof MatchningRoute
+  '/natverket': typeof NatverketRoute
+  '/oversikt': typeof OversiktRoute
   '/profil': typeof ProfilRoute
-  '/tilldelning': typeof TilldelningRoute
+  '/resa': typeof ResaRoute
+  '/admin/aterbud': typeof AdminAterbudRoute
+  '/admin/matchning': typeof AdminMatchningRoute
+  '/admin/testcenter': typeof AdminTestcenterRoute
+  '/admin/': typeof AdminIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/event': typeof EventRoute
-  '/foretag': typeof ForetagRoute
-  '/matchningar': typeof MatchningarRoute
+  '/bokningar': typeof BokningarRoute
+  '/matchning': typeof MatchningRoute
+  '/natverket': typeof NatverketRoute
+  '/oversikt': typeof OversiktRoute
   '/profil': typeof ProfilRoute
-  '/tilldelning': typeof TilldelningRoute
+  '/resa': typeof ResaRoute
+  '/admin/aterbud': typeof AdminAterbudRoute
+  '/admin/matchning': typeof AdminMatchningRoute
+  '/admin/testcenter': typeof AdminTestcenterRoute
+  '/admin': typeof AdminIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/event': typeof EventRoute
-  '/foretag': typeof ForetagRoute
-  '/matchningar': typeof MatchningarRoute
+  '/bokningar': typeof BokningarRoute
+  '/matchning': typeof MatchningRoute
+  '/natverket': typeof NatverketRoute
+  '/oversikt': typeof OversiktRoute
   '/profil': typeof ProfilRoute
-  '/tilldelning': typeof TilldelningRoute
+  '/resa': typeof ResaRoute
+  '/admin/aterbud': typeof AdminAterbudRoute
+  '/admin/matchning': typeof AdminMatchningRoute
+  '/admin/testcenter': typeof AdminTestcenterRoute
+  '/admin/': typeof AdminIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    '/' | '/event' | '/foretag' | '/matchningar' | '/profil' | '/tilldelning'
+    | '/'
+    | '/bokningar'
+    | '/matchning'
+    | '/natverket'
+    | '/oversikt'
+    | '/profil'
+    | '/resa'
+    | '/admin/aterbud'
+    | '/admin/matchning'
+    | '/admin/testcenter'
+    | '/admin/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/event' | '/foretag' | '/matchningar' | '/profil' | '/tilldelning'
+  to:
+    | '/'
+    | '/bokningar'
+    | '/matchning'
+    | '/natverket'
+    | '/oversikt'
+    | '/profil'
+    | '/resa'
+    | '/admin/aterbud'
+    | '/admin/matchning'
+    | '/admin/testcenter'
+    | '/admin'
   id:
     | '__root__'
     | '/'
-    | '/event'
-    | '/foretag'
-    | '/matchningar'
+    | '/bokningar'
+    | '/matchning'
+    | '/natverket'
+    | '/oversikt'
     | '/profil'
-    | '/tilldelning'
+    | '/resa'
+    | '/admin/aterbud'
+    | '/admin/matchning'
+    | '/admin/testcenter'
+    | '/admin/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  EventRoute: typeof EventRoute
-  ForetagRoute: typeof ForetagRoute
-  MatchningarRoute: typeof MatchningarRoute
+  BokningarRoute: typeof BokningarRoute
+  MatchningRoute: typeof MatchningRoute
+  NatverketRoute: typeof NatverketRoute
+  OversiktRoute: typeof OversiktRoute
   ProfilRoute: typeof ProfilRoute
-  TilldelningRoute: typeof TilldelningRoute
+  ResaRoute: typeof ResaRoute
+  AdminAterbudRoute: typeof AdminAterbudRoute
+  AdminMatchningRoute: typeof AdminMatchningRoute
+  AdminTestcenterRoute: typeof AdminTestcenterRoute
+  AdminIndexRoute: typeof AdminIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -106,25 +182,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/event': {
-      id: '/event'
-      path: '/event'
-      fullPath: '/event'
-      preLoaderRoute: typeof EventRouteImport
+    '/bokningar': {
+      id: '/bokningar'
+      path: '/bokningar'
+      fullPath: '/bokningar'
+      preLoaderRoute: typeof BokningarRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/foretag': {
-      id: '/foretag'
-      path: '/foretag'
-      fullPath: '/foretag'
-      preLoaderRoute: typeof ForetagRouteImport
+    '/matchning': {
+      id: '/matchning'
+      path: '/matchning'
+      fullPath: '/matchning'
+      preLoaderRoute: typeof MatchningRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/matchningar': {
-      id: '/matchningar'
-      path: '/matchningar'
-      fullPath: '/matchningar'
-      preLoaderRoute: typeof MatchningarRouteImport
+    '/natverket': {
+      id: '/natverket'
+      path: '/natverket'
+      fullPath: '/natverket'
+      preLoaderRoute: typeof NatverketRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/oversikt': {
+      id: '/oversikt'
+      path: '/oversikt'
+      fullPath: '/oversikt'
+      preLoaderRoute: typeof OversiktRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/profil': {
@@ -134,11 +217,39 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProfilRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/tilldelning': {
-      id: '/tilldelning'
-      path: '/tilldelning'
-      fullPath: '/tilldelning'
-      preLoaderRoute: typeof TilldelningRouteImport
+    '/resa': {
+      id: '/resa'
+      path: '/resa'
+      fullPath: '/resa'
+      preLoaderRoute: typeof ResaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/': {
+      id: '/admin/'
+      path: '/admin'
+      fullPath: '/admin/'
+      preLoaderRoute: typeof AdminIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/aterbud': {
+      id: '/admin/aterbud'
+      path: '/admin/aterbud'
+      fullPath: '/admin/aterbud'
+      preLoaderRoute: typeof AdminAterbudRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/matchning': {
+      id: '/admin/matchning'
+      path: '/admin/matchning'
+      fullPath: '/admin/matchning'
+      preLoaderRoute: typeof AdminMatchningRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/testcenter': {
+      id: '/admin/testcenter'
+      path: '/admin/testcenter'
+      fullPath: '/admin/testcenter'
+      preLoaderRoute: typeof AdminTestcenterRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -146,11 +257,16 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  EventRoute: EventRoute,
-  ForetagRoute: ForetagRoute,
-  MatchningarRoute: MatchningarRoute,
+  BokningarRoute: BokningarRoute,
+  MatchningRoute: MatchningRoute,
+  NatverketRoute: NatverketRoute,
+  OversiktRoute: OversiktRoute,
   ProfilRoute: ProfilRoute,
-  TilldelningRoute: TilldelningRoute,
+  ResaRoute: ResaRoute,
+  AdminAterbudRoute: AdminAterbudRoute,
+  AdminMatchningRoute: AdminMatchningRoute,
+  AdminTestcenterRoute: AdminTestcenterRoute,
+  AdminIndexRoute: AdminIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

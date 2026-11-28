@@ -1,256 +1,207 @@
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useState } from "react";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
-import { ChipToggle, FieldLabel, ProfileCard, inputClass, primaryButton, secondaryButton } from "@/components/natverk/ui";
-import { Avatar } from "@/components/natverk/Avatar";
-import { AVATARS } from "@/lib/natverk/avatars";
-import { EXAMPLE_PROFILE } from "@/lib/natverk/data";
-import { useNatverk } from "@/lib/natverk/store";
-import {
-  BACKGROUND_TAGS,
-  FIELDS,
-  HELP_OPTIONS,
-  LANGUAGES,
-  SCHOOLS,
-  type BackgroundTag,
-  type Field,
-  type Help,
-  type MeetFormat,
-  type Profile,
-  type Role,
-} from "@/lib/natverk/types";
+import { Check } from "lucide-react";
+import { AvatarStudio } from "@/components/bridge/AvatarStudio";
+import { BridgeAvatar } from "@/components/bridge/BridgeAvatar";
+import { Badge, Panel, PageHeader, btn, input } from "@/components/bridge/ui";
+import { useBridge } from "@/lib/bridge/store";
+import { ACCESS_NEEDS, COMM_STYLES, HELP_TAGS, type AccessNeed, type CommStyle, type MeetFormat, type Person } from "@/lib/bridge/types";
 
 export const Route = createFileRoute("/profil")({
-  head: () => ({ meta: [{ title: "Min profil – Vägen in" }] }),
+  head: () => ({ meta: [{ title: "Min profil – Meant2B" }] }),
   component: ProfilePage,
 });
 
-type Draft = Omit<Profile, "id">;
+const STEPS = ["Om dig", "Utbildning och erfarenhet", "Ambitioner", "Intressen och stil", "Praktiskt", "Avatar Studio", "Sammanfattning"];
+const DAYS = [["mon", "Mån"], ["tue", "Tis"], ["wed", "Ons"], ["thu", "Tor"], ["fri", "Fre"], ["sat", "Lör"], ["sun", "Sön"]] as const;
 
-const EMPTY_DRAFT: Draft = {
-  role: "adept",
-  age: 20,
-  school: "HHS",
-  program: "",
-  field: "Finans",
-  title: "",
-  background: "",
-  goals: "",
-  experience: "",
-  interests: [],
-  help: [],
-  tags: [],
-  languages: ["Svenska"],
-  city: "Stockholm",
-  format: "Båda",
-};
+function Chips<T extends string>({ options, value, onChange }: { options: readonly T[]; value: T[]; onChange: (v: T[]) => void }) {
+  return (
+    <div className="flex flex-wrap gap-1.5">
+      {options.map((o) => {
+        const on = value.includes(o);
+        return (
+          <button key={o} type="button" aria-pressed={on} onClick={() => onChange(on ? value.filter((x) => x !== o) : [...value, o])}
+            className={`rounded-md border px-2.5 py-1 text-sm transition-colors ${on ? "border-primary bg-primary text-primary-foreground" : "border-border bg-card hover:bg-muted"}`}>
+            {o}
+          </button>
+        );
+      })}
+    </div>
+  );
+}
 
-function toggle<T>(list: T[], value: T): T[] {
-  return list.includes(value) ? list.filter((v) => v !== value) : [...list, value];
+function Field({ label, hint, children }: { label: string; hint?: string; children: React.ReactNode }) {
+  return (
+    <label className="block space-y-1.5">
+      <span className="block text-sm font-semibold">{label}</span>
+      {hint && <span className="block text-xs text-muted-foreground">{hint}</span>}
+      {children}
+    </label>
+  );
 }
 
 function ProfilePage() {
-  const { profile, saveProfile, hydrated } = useNatverk();
+  const b = useBridge();
   const navigate = useNavigate();
-  const [draft, setDraft] = useState<Draft>(EMPTY_DRAFT);
-  const [interestsText, setInterestsText] = useState("");
-  const [error, setError] = useState<string | null>(null);
+  const [step, setStep] = useState(0);
+  const role = b.role === "mentor" ? "mentor" : "adept";
+  const id = role === "mentor" ? b.mentorId : b.adeptId;
+  const me = b.person(id) as Person | undefined;
+  const [d, setD] = useState<Person | null>(null);
+  const [consent, setConsent] = useState({ interests: true, communication: true });
+  const [list, setList] = useState({ interests: "", learn: "" });
 
   useEffect(() => {
-    if (hydrated && profile) {
-      const { id: _id, ...rest } = profile;
-      setDraft(rest);
-      setInterestsText(rest.interests.join(", "));
+    if (me) {
+      setD(me);
+      setList({ interests: me.interests.join(", "), learn: me.learn.join(", ") });
     }
-  }, [hydrated, profile]);
+  }, [b.hydrated, id]);
 
-  const set = <K extends keyof Draft>(key: K, value: Draft[K]) => setDraft((d) => ({ ...d, [key]: value }));
+  if (!b.hydrated || !d || !me) return null;
+  if (b.role === "initiativ" || b.role === "admin") return <p className="text-muted-foreground">Profiler finns för adepter och mentorer. Byt roll i menyn.</p>;
 
-  const fillExample = () => {
-    setDraft(EXAMPLE_PROFILE);
-    setInterestsText(EXAMPLE_PROFILE.interests.join(", "));
-  };
-
-  const submit = (e: FormEvent) => {
-    e.preventDefault();
-    const interests = interestsText.split(",").map((s) => s.trim()).filter(Boolean);
-    if (!draft.program.trim() || !draft.goals.trim()) {
-      setError("Fyll i åtminstone utbildning och mål, så blir förslagen bättre.");
-      return;
-    }
-    if (draft.age < 15 || draft.age > 80) {
-      setError("Ålder måste vara mellan 15 och 80.");
-      return;
-    }
-    saveProfile({ ...draft, interests, title: draft.title.trim() || draft.program });
-    navigate({ to: "/" });
-  };
-
-  const preview: Profile = {
-    ...draft,
-    id: "preview",
-    interests: interestsText.split(",").map((s) => s.trim()).filter(Boolean),
-    title: draft.title || (draft.program ? draft.program : "Din sysselsättning"),
-    program: draft.program || "Utbildning",
-    background: draft.background || "Din bakgrund",
+  const set = <K extends keyof Person>(k: K, v: Person[K]) => setD((x) => (x ? { ...x, [k]: v } : x));
+  const slot = d.availability[0] ?? { days: [], start: 17, end: 20 };
+  const save = () => {
+    const patch: Partial<Person> = {
+      ...d,
+      interests: consent.interests ? list.interests.split(",").map((s) => s.trim()).filter(Boolean) : [],
+      learn: list.learn.split(",").map((s) => s.trim()).filter(Boolean),
+      commStyle: consent.communication ? d.commStyle : [],
+    };
+    b.update((s) => ({ ...s, profiles: { ...s.profiles, [id]: patch } }));
+    navigate({ to: "/matchning" });
   };
 
   return (
-    <div className="grid gap-10 lg:grid-cols-[1fr_400px]">
-      <form onSubmit={submit} className="space-y-8" noValidate>
-        <header className="space-y-2">
-          <h1 className="text-3xl font-semibold text-foreground">Min profil</h1>
-          <p className="max-w-xl text-base text-muted-foreground">
-            Berätta vem du är och vart du vill. Vi visar aldrig namn eller foto, bara din avatar, en anonym rad och det du fyller i.
-          </p>
-          <button type="button" onClick={fillExample} className="text-sm text-foreground underline underline-offset-4">
-            Fyll i ett exempel
-          </button>
-        </header>
+    <div className="space-y-6">
+      <PageHeader eyebrow={role === "adept" ? "Profil · adept" : "Profil · mentor"} title="Bygg din profil">
+        Några frågor i taget. Du väljer själv vad som får användas i matchningen. Namn, avatar och ålder används aldrig i matchningspoängen.
+      </PageHeader>
 
-        <fieldset className="space-y-3">
-          <legend className="text-sm font-medium text-foreground">Jag vill</legend>
-          <div className="flex flex-wrap gap-2">
-            {(["adept", "mentor"] as Role[]).map((r) => (
-              <ChipToggle
-                key={r}
-                label={r === "adept" ? "Hitta en mentor" : "Bli mentor"}
-                active={draft.role === r}
-                onClick={() => set("role", r)}
-              />
-            ))}
-          </div>
-        </fieldset>
+      <ol className="flex flex-wrap gap-1.5" aria-label="Steg">
+        {STEPS.map((s, i) => (
+          <li key={s}>
+            <button type="button" onClick={() => setStep(i)} aria-current={i === step ? "step" : undefined}
+              className={`flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-xs font-medium ${i === step ? "bg-primary text-primary-foreground" : i < step ? "bg-secondary text-secondary-foreground" : "bg-muted text-muted-foreground"}`}>
+              {i < step ? <Check size={12} aria-hidden /> : <span className="tabular-nums">{i + 1}</span>} {s}
+            </button>
+          </li>
+        ))}
+      </ol>
+      <div className="h-1 rounded-full bg-muted"><div className="h-full rounded-full bg-primary transition-all" style={{ width: `${((step + 1) / STEPS.length) * 100}%` }} /></div>
 
-        <fieldset className="space-y-3">
-          <legend className="text-sm font-medium text-foreground">Välj avatar</legend>
-          <p className="text-sm text-muted-foreground">Visas i stället för foto. Inga ansikten, så inget avslöjar vem du är.</p>
-          <div className="flex flex-wrap gap-2">
-            {AVATARS.map((a) => (
-              <button
-                key={a.id}
-                type="button"
-                aria-pressed={draft.avatar === a.id}
-                aria-label={`Avatar ${a.label.toLowerCase()}`}
-                onClick={() => set("avatar", a.id)}
-                className={`rounded-full p-1 transition-shadow ${draft.avatar === a.id ? "ring-2 ring-primary" : "ring-1 ring-transparent hover:ring-border"}`}
-              >
-                <Avatar preset={a} size={44} />
-              </button>
-            ))}
-          </div>
-        </fieldset>
-
-        <div className="grid gap-5 sm:grid-cols-2">
-          <FieldLabel id="age" label="Ålder">
-            <input id="age" type="number" min={15} max={80} className={inputClass} value={draft.age} onChange={(e) => set("age", Number(e.target.value))} />
-          </FieldLabel>
-          <FieldLabel id="city" label="Stad">
-            <input id="city" className={inputClass} value={draft.city} onChange={(e) => set("city", e.target.value)} />
-          </FieldLabel>
+      <Panel>
+        <div className="max-w-2xl space-y-5">
+          {step === 0 && (
+            <>
+              <Field label={role === "adept" ? "Hur skulle du beskriva dig själv?" : "Hur skulle du beskriva dig själv utanför arbetslivet?"}>
+                <textarea className={input} rows={3} value={d.description} onChange={(e) => set("description", e.target.value)} />
+              </Field>
+              <Field label="Ålder" hint="Används bara för säkerhetsregler, aldrig i matchningen.">
+                <input type="number" min={13} max={80} className={`${input} w-28`} value={d.age} onChange={(e) => set("age", Number(e.target.value))} />
+              </Field>
+            </>
+          )}
+          {step === 1 && (
+            <>
+              <Field label="Utbildning"><input className={input} value={d.education} onChange={(e) => set("education", e.target.value)} /></Field>
+              <Field label={role === "adept" ? "Tidigare erfarenheter" : "Arbetslivserfarenhet"} hint="Extrajobb, föreningar och projekt räknas.">
+                <textarea className={input} rows={3} value={d.experience} onChange={(e) => set("experience", e.target.value)} />
+              </Field>
+              {role === "mentor" && (
+                <>
+                  <Field label="Nuvarande roll" hint="Skriv roll, inte arbetsgivare."><input className={input} value={d.currentRole ?? ""} onChange={(e) => set("currentRole", e.target.value)} /></Field>
+                  <Field label="Vilka erfarenheter har format din karriär?"><textarea className={input} rows={2} value={d.journey ?? ""} onChange={(e) => set("journey", e.target.value)} /></Field>
+                </>
+              )}
+            </>
+          )}
+          {step === 2 && (
+            <>
+              <Field label={role === "adept" ? "Vad skulle du vilja uppnå de kommande fem åren?" : "Hur vill du bidra till nästa generations utveckling?"}>
+                <textarea className={input} rows={3} value={d.ambitions} onChange={(e) => set("ambitions", e.target.value)} />
+              </Field>
+              <Field label={role === "adept" ? "Karriärmål" : "Dina egna framtida ambitioner"}><input className={input} value={d.careerGoals} onChange={(e) => set("careerGoals", e.target.value)} /></Field>
+              {role === "adept" && (
+                <Field label="Vad hoppas du få ut av mentorskapet?"><input className={input} value={d.hopes ?? ""} onChange={(e) => set("hopes", e.target.value)} /></Field>
+              )}
+            </>
+          )}
+          {step === 3 && (
+            <>
+              <Field label="Vad tycker du om att göra på fritiden?" hint="Separera med kommatecken."><input className={input} value={list.interests} onChange={(e) => setList({ ...list, interests: e.target.value })} /></Field>
+              <Field label={role === "adept" ? "Vad vill du lära dig?" : "Dina kompetenser"} hint="Separera med kommatecken."><input className={input} value={list.learn} onChange={(e) => setList({ ...list, learn: e.target.value })} /></Field>
+              <div className="space-y-1.5"><p className="text-sm font-semibold">{role === "adept" ? "Vad vill du att din mentor hjälper dig med?" : "Vad kan du hjälpa andra med?"}</p><Chips options={HELP_TAGS} value={d.help as (typeof HELP_TAGS)[number][]} onChange={(v) => set("help", v)} /></div>
+              <div className="space-y-1.5"><p className="text-sm font-semibold">Föredragen kommunikationsstil</p><Chips<CommStyle> options={COMM_STYLES} value={d.commStyle} onChange={(v) => set("commStyle", v)} /></div>
+              {role === "adept" && (
+                <div className="grid gap-4 sm:grid-cols-2">
+                  <Field label="Styrkor"><input className={input} value={d.strengths ?? ""} onChange={(e) => set("strengths", e.target.value)} /></Field>
+                  <Field label="Utvecklingsområden"><input className={input} value={d.devAreas ?? ""} onChange={(e) => set("devAreas", e.target.value)} /></Field>
+                </div>
+              )}
+            </>
+          )}
+          {step === 4 && (
+            <>
+              <div className="space-y-1.5">
+                <p className="text-sm font-semibold">Tillgängliga dagar och tider</p>
+                <div className="flex flex-wrap gap-1.5">
+                  {DAYS.map(([k, l]) => {
+                    const on = slot.days.includes(k);
+                    return (
+                      <button key={k} type="button" aria-pressed={on} onClick={() => set("availability", [{ ...slot, days: on ? slot.days.filter((x) => x !== k) : [...slot.days, k] }, ...d.availability.slice(1)])}
+                        className={`rounded-md border px-2.5 py-1 text-sm ${on ? "border-primary bg-primary text-primary-foreground" : "border-border bg-card"}`}>{l}</button>
+                    );
+                  })}
+                </div>
+                <div className="flex items-center gap-2 text-sm">
+                  <input type="number" min={6} max={22} aria-label="Från klockan" className={`${input} w-20 py-1.5`} value={slot.start} onChange={(e) => set("availability", [{ ...slot, start: Number(e.target.value) }, ...d.availability.slice(1)])} />
+                  –
+                  <input type="number" min={7} max={23} aria-label="Till klockan" className={`${input} w-20 py-1.5`} value={slot.end} onChange={(e) => set("availability", [{ ...slot, end: Number(e.target.value) }, ...d.availability.slice(1)])} />
+                  <span className="text-muted-foreground">{d.availability.length > 1 ? `+ ${d.availability.length - 1} fler tider` : ""}</span>
+                </div>
+              </div>
+              <div className="space-y-1.5"><p className="text-sm font-semibold">Mötesformat</p><Chips<MeetFormat> options={["båda", "digitalt", "på plats"]} value={[d.format]} onChange={(v) => set("format", (v.at(-1) ?? "båda") as MeetFormat)} /></div>
+              <div className="space-y-1.5"><p className="text-sm font-semibold">Praktiska behov</p><p className="text-xs text-muted-foreground">Används för att hitta möten som fungerar, aldrig för att sänka din poäng.</p><Chips<AccessNeed> options={ACCESS_NEEDS} value={d.access} onChange={(v) => set("access", v)} /></div>
+              {role === "adept" && <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={!!d.needsPaidJob} onChange={(e) => set("needsPaidJob", e.target.checked)} /> Jag behöver hitta ett betalt jobb eller extrajobb inom kort</label>}
+              {role === "mentor" && <Field label="Max antal timmar du erbjuder i programmet"><input type="number" min={1} max={40} className={`${input} w-28`} value={d.maxHours ?? 5} onChange={(e) => set("maxHours", Number(e.target.value))} /></Field>}
+            </>
+          )}
+          {step === 5 && <AvatarStudio initial={d.avatar} onSave={(c) => { set("avatar", c); b.update((s) => ({ ...s, avatars: { ...s.avatars, [id]: c } })); }} />}
+          {step === 6 && (
+            <div className="space-y-5">
+              <div className="flex items-center gap-4">
+                <BridgeAvatar config={d.avatar} size={64} />
+                <div>
+                  <p className="font-[Manrope] text-xl font-bold">{d.name}</p>
+                  <p className="text-sm text-muted-foreground">{d.education}</p>
+                </div>
+              </div>
+              <dl className="grid gap-4 sm:grid-cols-2 text-sm">
+                <div><dt className="text-xs font-semibold uppercase text-muted-foreground">Ambitioner</dt><dd>{d.ambitions}</dd></div>
+                <div><dt className="text-xs font-semibold uppercase text-muted-foreground">Kompetenser och lärande</dt><dd>{list.learn}</dd></div>
+                <div><dt className="text-xs font-semibold uppercase text-muted-foreground">Intressen</dt><dd>{list.interests}</dd></div>
+                <div><dt className="text-xs font-semibold uppercase text-muted-foreground">Tillgänglighet</dt><dd>{d.format} · {slot.days.length} dagar {slot.start}–{slot.end}</dd></div>
+              </dl>
+              <fieldset className="space-y-2 rounded-lg border border-border p-4">
+                <legend className="px-1 text-sm font-semibold">Får användas i matchningen</legend>
+                <p className="flex items-center gap-2 text-sm"><Badge tone="green">Alltid</Badge> Ambitioner, erfarenhet och behov (krävs för att matcha)</p>
+                <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={consent.interests} onChange={(e) => setConsent({ ...consent, interests: e.target.checked })} /> Fritidsintressen</label>
+                <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={consent.communication} onChange={(e) => setConsent({ ...consent, communication: e.target.checked })} /> Kommunikationsstil</label>
+                <p className="flex items-center gap-2 text-sm"><Badge>Aldrig</Badge> Namn, avatar, ålder och kön</p>
+              </fieldset>
+              <button type="button" className={btn.primary} onClick={save}>Bekräfta och visa min matchning</button>
+            </div>
+          )}
         </div>
-
-        <div className="grid gap-5 sm:grid-cols-2">
-          <FieldLabel id="school" label="Skola">
-            <select id="school" className={inputClass} value={draft.school} onChange={(e) => set("school", e.target.value)}>
-              {SCHOOLS.map((s) => (
-                <option key={s}>{s}</option>
-              ))}
-            </select>
-          </FieldLabel>
-          <FieldLabel id="program" label="Utbildning eller program">
-            <input id="program" className={inputClass} placeholder="t.ex. Civilekonom" value={draft.program} onChange={(e) => set("program", e.target.value)} />
-          </FieldLabel>
-          <FieldLabel id="field" label={draft.role === "adept" ? "Område du siktar mot" : "Ditt område"}>
-            <select id="field" className={inputClass} value={draft.field} onChange={(e) => set("field", e.target.value as Field)}>
-              {FIELDS.map((f) => (
-                <option key={f}>{f}</option>
-              ))}
-            </select>
-          </FieldLabel>
-          <FieldLabel id="title" label="Vad gör du nu?" hint="Skriv roll, inte arbetsgivare.">
-            <input id="title" className={inputClass} placeholder="t.ex. Läser andra året" value={draft.title} onChange={(e) => set("title", e.target.value)} />
-          </FieldLabel>
-        </div>
-
-        <FieldLabel id="background" label="Bakgrund">
-          <textarea id="background" rows={3} className={inputClass} placeholder="Var kommer du ifrån, vad har format dig?" value={draft.background} onChange={(e) => set("background", e.target.value)} />
-        </FieldLabel>
-        <FieldLabel id="goals" label="Mål och ambitioner">
-          <textarea id="goals" rows={3} className={inputClass} placeholder="Vart vill du om ett eller fem år?" value={draft.goals} onChange={(e) => set("goals", e.target.value)} />
-        </FieldLabel>
-        <FieldLabel id="experience" label="Erfarenhet" hint="Extrajobb, föreningar och projekt räknas.">
-          <textarea id="experience" rows={2} className={inputClass} value={draft.experience} onChange={(e) => set("experience", e.target.value)} />
-        </FieldLabel>
-        <FieldLabel id="interests" label="Intressen" hint="Separera med kommatecken.">
-          <input id="interests" className={inputClass} placeholder="t.ex. Fotboll, aktier, kod" value={interestsText} onChange={(e) => setInterestsText(e.target.value)} />
-        </FieldLabel>
-
-        <fieldset className="space-y-3">
-          <legend className="text-sm font-medium text-foreground">{draft.role === "adept" ? "Jag vill ha hjälp med" : "Jag kan erbjuda"}</legend>
-          <div className="flex flex-wrap gap-2">
-            {HELP_OPTIONS.map((h) => (
-              <ChipToggle key={h} label={h} active={draft.help.includes(h)} onClick={() => set("help", toggle<Help>(draft.help, h))} />
-            ))}
-          </div>
-        </fieldset>
-
-        <fieldset className="space-y-3">
-          <legend className="text-sm font-medium text-foreground">Känner du igen dig i något av det här? (frivilligt)</legend>
-          <div className="flex flex-wrap gap-2">
-            {BACKGROUND_TAGS.map((t) => (
-              <ChipToggle key={t} label={t} active={draft.tags.includes(t)} onClick={() => set("tags", toggle<BackgroundTag>(draft.tags, t))} />
-            ))}
-          </div>
-        </fieldset>
-
-        <fieldset className="space-y-3">
-          <legend className="text-sm font-medium text-foreground">Språk</legend>
-          <div className="flex flex-wrap gap-2">
-            {LANGUAGES.map((l) => (
-              <ChipToggle key={l} label={l} active={draft.languages.includes(l)} onClick={() => set("languages", toggle<string>(draft.languages, l))} />
-            ))}
-          </div>
-        </fieldset>
-
-        <fieldset className="space-y-3">
-          <legend className="text-sm font-medium text-foreground">Hur vill du ses?</legend>
-          <div className="flex flex-wrap gap-2">
-            {(["Båda", "Digitalt", "På plats"] as MeetFormat[]).map((f) => (
-              <ChipToggle key={f} label={f} active={draft.format === f} onClick={() => set("format", f)} />
-            ))}
-          </div>
-        </fieldset>
-
-        {draft.role === "mentor" && (
-          <FieldLabel id="hours" label="Timmar per månad du kan ge">
-            <input id="hours" type="number" min={1} max={20} className={`${inputClass} max-w-32`} value={draft.hoursPerMonth ?? 2} onChange={(e) => set("hoursPerMonth", Number(e.target.value))} />
-          </FieldLabel>
-        )}
-
-        {error && (
-          <p role="alert" className="text-base text-destructive">
-            {error}
-          </p>
-        )}
-        <div className="flex flex-wrap gap-3">
-          <button type="submit" className={primaryButton}>
-            Spara och visa mina 8 förslag
-          </button>
-          <button type="button" className={secondaryButton} onClick={() => navigate({ to: "/event" })}>
-            Till event
-          </button>
-        </div>
-      </form>
-
-      <aside className="lg:sticky lg:top-24 lg:self-start">
-        <p className="mb-3 text-sm font-medium text-muted-foreground">Så här ser andra dig</p>
-        <div className="rounded-2xl border border-border bg-card p-6">
-          <ProfileCard profile={preview} compact />
-        </div>
-        <p className="mt-3 text-sm text-muted-foreground">
-          Namn, foto, kön och kontaktuppgifter finns inte i profilen och kan inte visas för någon.
-        </p>
-      </aside>
+      </Panel>
+      <div className="flex justify-between">
+        <button type="button" className={btn.secondary} disabled={step === 0} onClick={() => setStep((s) => s - 1)}>Tillbaka</button>
+        {step < STEPS.length - 1 && <button type="button" className={btn.primary} onClick={() => setStep((s) => s + 1)}>Nästa</button>}
+      </div>
     </div>
   );
 }

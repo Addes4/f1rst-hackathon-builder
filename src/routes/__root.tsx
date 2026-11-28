@@ -12,16 +12,8 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
-import { NatverkProvider, useNatverk } from "../lib/natverk/store";
-
-const NAV_ITEMS = [
-  { to: "/", label: "Matcha" },
-  { to: "/matchningar", label: "Matchningar" },
-  { to: "/tilldelning", label: "Tilldelning" },
-  { to: "/event", label: "Event" },
-  { to: "/foretag", label: "För företag" },
-  { to: "/profil", label: "Min profil" },
-] as const;
+import { BridgeProvider } from "../lib/bridge/store";
+import { AppLayout } from "../components/bridge/AppLayout";
 
 function NotFoundComponent() {
   return (
@@ -88,17 +80,17 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Vägen in – mentorer från bolag som vill hjälpa unga" },
+      { title: "Meant2B – Better matches. Meaningful meetings. Real opportunities." },
       {
         name: "description",
         content:
-          "Bolag ger unga kontakter: anonym matchning med mentorer, rättvis fördelning och nätverksevent på karta.",
+          "Meant2B hjälper unga och yrkesverksamma att hitta meningsfulla relationer genom anonym matchning, personliga mentorskapsprogram och rättvis tillgång till professionella nätverk.",
       },
-      { property: "og:title", content: "Vägen in – mentorer från bolag som vill hjälpa unga" },
+      { property: "og:title", content: "Meant2B – mentorskap och nätverk för unga" },
       {
         property: "og:description",
         content:
-          "Bolag ger unga kontakter: anonym matchning med mentorer, rättvis fördelning och nätverksevent på karta.",
+          "Meant2B hjälper unga och yrkesverksamma att hitta meningsfulla relationer genom anonym matchning, personliga mentorskapsprogram och rättvis tillgång till professionella nätverk.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -108,13 +100,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap",
       },
       {
         rel: "stylesheet",
         href: appCss,
       },
-      { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+      { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
     ],
   }),
   shellComponent: RootShell,
@@ -142,54 +134,12 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      <NatverkProvider>
-        <div className="min-h-screen bg-background text-foreground">
-          <a href="#huvudinnehall" className="skip-link">
-            Hoppa till huvudinnehåll
-          </a>
-          <header className="sticky top-0 z-30 border-b border-border bg-background/95 backdrop-blur-sm">
-            <div className="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-4 sm:px-6 lg:flex-row lg:items-center lg:justify-between">
-              <Link
-                to="/"
-                className="inline-flex items-baseline gap-2.5 text-lg font-semibold tracking-tight text-foreground"
-              >
-                <span>Vägen in</span>
-                <span className="text-sm font-normal text-muted-foreground">kontakter för alla</span>
-              </Link>
-              <nav aria-label="Huvudmeny" className="-mx-1 flex flex-wrap gap-1.5">
-                {NAV_ITEMS.map((item) => (
-                  <Link
-                    key={item.to}
-                    to={item.to}
-                    activeOptions={{ exact: item.to === "/" }}
-                    activeProps={{
-                      "aria-current": "page",
-                      className:
-                        "rounded-lg bg-primary px-3.5 py-2 text-[15px] font-medium text-primary-foreground",
-                    }}
-                    inactiveProps={{
-                      className:
-                        "rounded-lg px-3.5 py-2 text-[15px] text-foreground transition-colors hover:bg-secondary",
-                    }}
-                  >
-                    {item.label}
-                    {item.to === "/matchningar" && <MatchCount />}
-                  </Link>
-                ))}
-              </nav>
-            </div>
-          </header>
-          <main id="huvudinnehall" className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
-            <Outlet />
-          </main>
-        </div>
-      </NatverkProvider>
+      <BridgeProvider>
+        <AppLayout>
+          <Outlet />
+        </AppLayout>
+      </BridgeProvider>
     </QueryClientProvider>
   );
 }
 
-function MatchCount() {
-  const { matches } = useNatverk();
-  if (matches.length === 0) return null;
-  return <span className="ml-1.5 tabular-nums opacity-70">{matches.length}</span>;
-}

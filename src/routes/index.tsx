@@ -1,235 +1,183 @@
-import { useState } from "react";
-import { createFileRoute, Link } from "@tanstack/react-router";
-import { generateAiMatchFn } from "@/lib/mentor-ai.functions";
-import { useMentorStore } from "@/lib/mentor-store";
+import { useCallback, useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
+import { Link, createFileRoute } from "@tanstack/react-router";
+import { ProfileCard, primaryButton, secondaryButton } from "@/components/natverk/ui";
+import { useNatverk } from "@/lib/natverk/store";
+import type { SwipeChoice } from "@/lib/natverk/types";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "AI-matchning – F1RST Mentor" },
-      {
-        name: "description",
-        content: "Intelligent och anonym AI-matchning mellan mentorer och adepter i F1RST:s mentorskapsprogram.",
-      },
-      { property: "og:title", content: "AI-matchning – F1RST Mentor" },
-      {
-        property: "og:description",
-        content: "Intelligent och anonym AI-matchning mellan mentorer och adepter i F1RST:s mentorskapsprogram.",
-      },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
+      { title: "F1RST Nätverk – hitta din mentor" },
+      { name: "description", content: "Anonym matchning mellan unga och mentorer. Swipa bland åtta förslag och se dina matchningar." },
     ],
   }),
-  component: MatchingPage,
+  component: SwipePage,
 });
 
-const PASTEL_TONES = ["card-mint", "card-yellow", "card-blue", "card-lilac"] as const;
+const THRESHOLD = 110;
 
-function MatchingPage() {
-  const {
-    mentors,
-    mentees,
-    matches,
-    upsertMatch,
-    acceptMatch,
-    toggleRevealIdentities,
-    setActiveMatchId,
-  } = useMentorStore();
+function SwipePage() {
+  const { profile, suggestions, swipes, swipe, resetSwipes, matches, hydrated } = useNatverk();
+  const [drag, setDrag] = useState({ x: 0, active: false });
+  const [leaving, setLeaving] = useState<SwipeChoice | null>(null);
+  const start = useRef<number | null>(null);
 
-  const [selectedMentorId, setSelectedMentorId] = useState(mentors[0]?.id ?? "");
-  const [selectedMenteeId, setSelectedMenteeId] = useState(mentees[0]?.id ?? "");
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const remaining = suggestions.filter((s) => !swipes[s.profile.id]);
+  const current = remaining[0];
+  const done = suggestions.length > 0 && remaining.length === 0;
+  const index = suggestions.length - remaining.length;
 
-  const handleRunAiMatch = async () => {
-    const mentor = mentors.find((m) => m.id === selectedMentorId);
-    const mentee = mentees.find((b) => b.id === selectedMenteeId);
-    if (!mentor || !mentee) return;
+  const decide = useCallback(
+    (choice: SwipeChoice) => {
+      if (!current || leaving) return;
+      setLeaving(choice);
+      window.setTimeout(() => {
+        swipe(current.profile.id, choice);
+        setLeaving(null);
+        setDrag({ x: 0, active: false });
+      }, 220);
+    },
+    [current, leaving, swipe],
+  );
 
-    setLoading(true);
-    setError(null);
-    try {
-      const result = await generateAiMatchFn({ data: { mentor, mentee } });
-      upsertMatch({
-        id: `MATCH-${mentor.id}-${mentee.id}`,
-        mentorId: mentor.id,
-        menteeId: mentee.id,
-        compatibilityScore: result.compatibilityScore,
-        whyTheyMatch: result.whyTheyMatch,
-        sharedThemes: result.sharedThemes,
-        status: "föreslagen",
-        identitiesRevealed: false,
-      });
-    } catch {
-      setError("Kunde inte köra AI-matchningen just nu. Försök igen om en stund.");
-    } finally {
-      setLoading(false);
-    }
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      const tag = (e.target as HTMLElement | null)?.tagName;
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+      if (e.key === "ArrowRight") decide("like");
+      if (e.key === "ArrowLeft") decide("pass");
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [decide]);
+
+  if (!hydrated) return null;
+
+  if (!profile) {
+    return (
+      <section className="mx-auto max-w-xl space-y-6 py-10 text-center">
+        <h1 className="text-4xl font-semibold text-foreground">Kontakter ska inte bero på vem man råkar känna.</h1>
+        <p className="text-lg text-muted-foreground">
+          Fyll i din bakgrund, dina mål och din utbildning. Du får åtta anonyma förslag på mentorer som liknar dig eller
+          dina ambitioner. Swipa, och se vilka som vill träffa dig också.
+        </p>
+        <p className="text-base text-muted-foreground">Inga namn. Inga bilder. Bara det som spelar roll.</p>
+        <Link to="/profil" className={primaryButton}>
+          Skapa profil
+        </Link>
+      </section>
+    );
+  }
+
+  const offset = leaving === "like" ? 600 : leaving === "pass" ? -600 : drag.x;
+  const hint = offset > 40 ? "like" : offset < -40 ? "pass" : null;
+
+  const onPointerDown = (e: ReactPointerEvent<HTMLDivElement>) => {
+    if ((e.target as HTMLElement).closest("button")) return;
+    start.current = e.clientX;
+    e.currentTarget.setPointerCapture(e.pointerId);
+    setDrag({ x: 0, active: true });
+  };
+  const onPointerMove = (e: ReactPointerEvent<HTMLDivElement>) => {
+    if (start.current === null) return;
+    setDrag({ x: e.clientX - start.current, active: true });
+  };
+  const onPointerUp = () => {
+    if (start.current === null) return;
+    start.current = null;
+    if (drag.x > THRESHOLD) decide("like");
+    else if (drag.x < -THRESHOLD) decide("pass");
+    else setDrag({ x: 0, active: false });
   };
 
   return (
-    <div className="space-y-10">
-      <section className="space-y-3">
-        <p className="text-sm font-bold uppercase tracking-wider text-muted-foreground">
-          Better matches. Meaningful meetings. Real opportunities.
-        </p>
-        <h1 className="text-3xl font-bold text-foreground sm:text-5xl">
-          Anonym AI-matchning för F1RST
-        </h1>
-        <p className="max-w-3xl text-lg text-muted-foreground">
-          Namn, bilder och irrelevanta personuppgifter döljs under matchningen. AI:n matchar på
-          ambitioner, intressen, personlighet och behov – medan F1RST verifierar identiteten.
-        </p>
-      </section>
-
-      <section className="card-blue rounded-2xl p-6 space-y-5">
-        <div className="space-y-1">
-          <h2 className="text-xl font-bold text-foreground">Analysera nytt matchningspar med AI</h2>
-          <p className="text-base text-foreground/85">
-            Välj en anonym mentor och en anonym adept för att låta AI:n bedöma kompatibilitet och
-            förklara varför de passar ihop.
+    <div className="mx-auto max-w-2xl space-y-6">
+      <header className="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <h1 className="text-3xl font-semibold text-foreground">Dina 8 förslag</h1>
+          <p className="text-base text-muted-foreground">
+            {profile.role === "adept" ? "Mentorer" : "Unga"} som liknar dig eller dina ambitioner. Swipa höger för ja, vänster för nej.
           </p>
         </div>
-
-        <div className="grid gap-4 md:grid-cols-2">
-          <div className="space-y-1.5">
-            <label htmlFor="match-mentor" className="block text-sm font-bold text-foreground">
-              Mentor (anonymiserad)
-            </label>
-            <select
-              id="match-mentor"
-              value={selectedMentorId}
-              onChange={(e) => setSelectedMentorId(e.target.value)}
-              className="w-full rounded-xl border border-input bg-card px-4 py-3 text-base text-foreground"
-            >
-              {mentors.map((m) => (
-                <option key={m.id} value={m.id}>
-                  {m.anonymousCode} · {m.interests.slice(0, 3).join(", ")}
-                </option>
-              ))}
-            </select>
-          </div>
-
-          <div className="space-y-1.5">
-            <label htmlFor="match-mentee" className="block text-sm font-bold text-foreground">
-              Adept (anonymiserad)
-            </label>
-            <select
-              id="match-mentee"
-              value={selectedMenteeId}
-              onChange={(e) => setSelectedMenteeId(e.target.value)}
-              className="w-full rounded-xl border border-input bg-card px-4 py-3 text-base text-foreground"
-            >
-              {mentees.map((b) => (
-                <option key={b.id} value={b.id}>
-                  {b.anonymousCode} ({b.age} år) · {b.interests.slice(0, 3).join(", ")}
-                </option>
-              ))}
-            </select>
-          </div>
-        </div>
-
-        <div className="flex flex-wrap items-center gap-3">
-          <button
-            type="button"
-            onClick={handleRunAiMatch}
-            disabled={loading}
-            className="rounded-xl bg-primary px-6 py-3 text-base font-bold text-primary-foreground transition-opacity hover:opacity-90 disabled:opacity-60"
-          >
-            {loading ? "Analyserar profiler..." : "Kör AI-matchning"}
-          </button>
-          <span className="text-sm font-bold text-foreground">
-            Anonymitetsläge aktivt – inga namn skickas till matchningen
-          </span>
-        </div>
-
-        {error && (
-          <p role="alert" className="rounded-xl bg-card p-3.5 text-sm font-bold text-destructive border border-destructive">
-            {error}
+        {!done && (
+          <p className="text-sm tabular-nums text-muted-foreground" aria-live="polite">
+            {Math.min(index + 1, suggestions.length)} av {suggestions.length}
           </p>
         )}
-      </section>
+      </header>
 
-      <section aria-labelledby="matchningar-rubrik" className="space-y-4">
-        <h2 id="matchningar-rubrik" className="text-2xl font-bold text-foreground">
-          Aktuella matchningar
-        </h2>
-        <div className="grid gap-5 lg:grid-cols-2">
-          {matches.map((match, idx) => {
-            const mentor = mentors.find((m) => m.id === match.mentorId);
-            const mentee = mentees.find((b) => b.id === match.menteeId);
-            if (!mentor || !mentee) return null;
-            const tone = PASTEL_TONES[idx % PASTEL_TONES.length];
+      <div className="h-1 w-full overflow-hidden rounded-full bg-secondary" aria-hidden>
+        <div className="h-full bg-primary transition-all" style={{ width: `${(index / Math.max(1, suggestions.length)) * 100}%` }} />
+      </div>
 
-            return (
-              <article key={match.id} className={`${tone} rounded-2xl p-6 space-y-4`}>
-                <div className="flex items-start justify-between gap-3">
-                  <div className="space-y-1">
-                    <h3 className="text-xl font-bold text-foreground">
-                      {match.identitiesRevealed ? mentor.realName : mentor.anonymousCode} +{" "}
-                      {match.identitiesRevealed ? mentee.realName : mentee.anonymousCode}
-                    </h3>
-                    <p className="text-sm font-bold text-foreground/80">
-                      Identitet verifierad av F1RST · Status:{" "}
-                      {match.status === "accepterad"
-                        ? "Accepterad"
-                        : match.status === "ny_matchning_begärd"
-                          ? "Ny matchning begärd"
-                          : "Föreslagen"}
-                    </p>
-                  </div>
-                  <span className="shrink-0 rounded-xl bg-card px-3.5 py-1.5 text-base font-bold text-foreground border border-border">
-                    {match.compatibilityScore}% match
-                  </span>
-                </div>
+      {current && (
+        <>
+          <div className="relative">
+            <div
+              role="group"
+              aria-label={`Förslag ${index + 1} av ${suggestions.length}`}
+              className="swipe-card relative cursor-grab rounded-2xl border border-border bg-card p-6 shadow-sm active:cursor-grabbing sm:p-8"
+              style={{
+                transform: `translateX(${offset}px) rotate(${offset / 25}deg)`,
+                transition: drag.active && !leaving ? "none" : "transform 220ms ease-out, opacity 220ms ease-out",
+                opacity: leaving ? 0 : 1,
+              }}
+              onPointerDown={onPointerDown}
+              onPointerMove={onPointerMove}
+              onPointerUp={onPointerUp}
+              onPointerCancel={onPointerUp}
+            >
+              {hint && (
+                <span
+                  className={`absolute top-5 rounded-md border-2 px-3 py-1 text-sm font-semibold uppercase tracking-wide ${
+                    hint === "like" ? "left-5 border-foreground text-foreground" : "right-5 border-muted-foreground text-muted-foreground"
+                  }`}
+                >
+                  {hint === "like" ? "Ja" : "Nej"}
+                </span>
+              )}
+              <ProfileCard profile={current.profile} score={current.score} reasons={current.reasons} />
+              {current.safetyNote && <p className="mt-5 rounded-lg border border-border p-3 text-sm text-foreground">{current.safetyNote}</p>}
+            </div>
+          </div>
 
-                <p className="rounded-xl bg-card/90 p-4 text-base text-foreground border border-border">
-                  <strong>Varför ni passar ihop:</strong> {match.whyTheyMatch}
-                </p>
+          <div className="flex justify-center gap-4">
+            <button type="button" onClick={() => decide("pass")} className={`${secondaryButton} min-w-36`} aria-label="Nej tack (vänsterpil)">
+              ✕ Nej tack
+            </button>
+            <button type="button" onClick={() => decide("like")} className={`${primaryButton} min-w-36`} aria-label="Ja, gärna (högerpil)">
+              ✓ Ja, gärna
+            </button>
+          </div>
+          <p className="text-center text-sm text-muted-foreground">Du kan också använda piltangenterna ← →</p>
+        </>
+      )}
 
-                <div className="flex flex-wrap gap-2">
-                  {match.sharedThemes.map((theme) => (
-                    <span
-                      key={theme}
-                      className="rounded-lg bg-card px-3 py-1 text-sm font-bold text-foreground border border-border"
-                    >
-                      {theme}
-                    </span>
-                  ))}
-                </div>
+      {done && (
+        <section className="space-y-5 rounded-2xl border border-border bg-card p-8 text-center">
+          <h2 className="text-2xl font-semibold text-foreground">
+            {matches.length === 0 ? "Inga matchningar den här gången" : `Du fick ${matches.length} ${matches.length === 1 ? "matchning" : "matchningar"}`}
+          </h2>
+          <p className="text-base text-muted-foreground">
+            Du sa ja till {Object.values(swipes).filter((s) => s === "like").length} av {suggestions.length}.{" "}
+            {matches.length > 0 ? "De har också sagt ja till dig." : "Justera din profil eller prova igen."}
+          </p>
+          <div className="flex flex-wrap justify-center gap-3">
+            <Link to="/matchningar" className={primaryButton}>
+              Se mina matchningar
+            </Link>
+            <button type="button" className={secondaryButton} onClick={resetSwipes}>
+              Swipa igen
+            </button>
+          </div>
+        </section>
+      )}
 
-                <div className="flex flex-wrap gap-2.5 pt-1">
-                  {match.status !== "accepterad" && (
-                    <button
-                      type="button"
-                      onClick={() => acceptMatch(match.id)}
-                      className="rounded-xl bg-primary px-4 py-2.5 text-sm font-bold text-primary-foreground"
-                    >
-                      Godkänn matchning
-                    </button>
-                  )}
-                  {match.status === "accepterad" && (
-                    <button
-                      type="button"
-                      onClick={() => toggleRevealIdentities(match.id)}
-                      className="rounded-xl border border-border bg-card px-4 py-2.5 text-sm font-bold text-foreground hover:bg-secondary"
-                    >
-                      {match.identitiesRevealed ? "Dölj namn igen" : "Visa verifierade namn"}
-                    </button>
-                  )}
-                  <Link
-                    to="/program"
-                    onClick={() => setActiveMatchId(match.id)}
-                    className="rounded-xl border border-border bg-card px-4 py-2.5 text-sm font-bold text-foreground hover:bg-secondary"
-                  >
-                    Öppna mentorskapsprogram
-                  </Link>
-                </div>
-              </article>
-            );
-          })}
-        </div>
-      </section>
+      {suggestions.length === 0 && (
+        <p className="text-base text-muted-foreground">
+          Inga förslag hittades. <Link to="/profil" className="underline">Uppdatera din profil</Link>.
+        </p>
+      )}
     </div>
   );
 }

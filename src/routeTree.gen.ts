@@ -10,91 +10,63 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as AssistentRouteImport } from './routes/assistent'
-import { Route as BokningRouteImport } from './routes/bokning'
-import { Route as FeedbackRouteImport } from './routes/feedback'
-import { Route as ProfilerRouteImport } from './routes/profiler'
-import { Route as ProgramRouteImport } from './routes/program'
+import { Route as EventRouteImport } from './routes/event'
+import { Route as MatchningarRouteImport } from './routes/matchningar'
+import { Route as ProfilRouteImport } from './routes/profil'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AssistentRoute = AssistentRouteImport.update({
-  id: '/assistent',
-  path: '/assistent',
+const EventRoute = EventRouteImport.update({
+  id: '/event',
+  path: '/event',
   getParentRoute: () => rootRouteImport,
 } as any)
-const BokningRoute = BokningRouteImport.update({
-  id: '/bokning',
-  path: '/bokning',
+const MatchningarRoute = MatchningarRouteImport.update({
+  id: '/matchningar',
+  path: '/matchningar',
   getParentRoute: () => rootRouteImport,
 } as any)
-const FeedbackRoute = FeedbackRouteImport.update({
-  id: '/feedback',
-  path: '/feedback',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ProfilerRoute = ProfilerRouteImport.update({
-  id: '/profiler',
-  path: '/profiler',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ProgramRoute = ProgramRouteImport.update({
-  id: '/program',
-  path: '/program',
+const ProfilRoute = ProfilRouteImport.update({
+  id: '/profil',
+  path: '/profil',
   getParentRoute: () => rootRouteImport,
 } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/assistent': typeof AssistentRoute
-  '/bokning': typeof BokningRoute
-  '/feedback': typeof FeedbackRoute
-  '/profiler': typeof ProfilerRoute
-  '/program': typeof ProgramRoute
+  '/event': typeof EventRoute
+  '/matchningar': typeof MatchningarRoute
+  '/profil': typeof ProfilRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/assistent': typeof AssistentRoute
-  '/bokning': typeof BokningRoute
-  '/feedback': typeof FeedbackRoute
-  '/profiler': typeof ProfilerRoute
-  '/program': typeof ProgramRoute
+  '/event': typeof EventRoute
+  '/matchningar': typeof MatchningarRoute
+  '/profil': typeof ProfilRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/assistent': typeof AssistentRoute
-  '/bokning': typeof BokningRoute
-  '/feedback': typeof FeedbackRoute
-  '/profiler': typeof ProfilerRoute
-  '/program': typeof ProgramRoute
+  '/event': typeof EventRoute
+  '/matchningar': typeof MatchningarRoute
+  '/profil': typeof ProfilRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths:
-    '/' | '/assistent' | '/bokning' | '/feedback' | '/profiler' | '/program'
+  fullPaths: '/' | '/event' | '/matchningar' | '/profil'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/assistent' | '/bokning' | '/feedback' | '/profiler' | '/program'
-  id:
-    | '__root__'
-    | '/'
-    | '/assistent'
-    | '/bokning'
-    | '/feedback'
-    | '/profiler'
-    | '/program'
+  to: '/' | '/event' | '/matchningar' | '/profil'
+  id: '__root__' | '/' | '/event' | '/matchningar' | '/profil'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  AssistentRoute: typeof AssistentRoute
-  BokningRoute: typeof BokningRoute
-  FeedbackRoute: typeof FeedbackRoute
-  ProfilerRoute: typeof ProfilerRoute
-  ProgramRoute: typeof ProgramRoute
+  EventRoute: typeof EventRoute
+  MatchningarRoute: typeof MatchningarRoute
+  ProfilRoute: typeof ProfilRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -106,39 +78,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/assistent': {
-      id: '/assistent'
-      path: '/assistent'
-      fullPath: '/assistent'
-      preLoaderRoute: typeof AssistentRouteImport
+    '/event': {
+      id: '/event'
+      path: '/event'
+      fullPath: '/event'
+      preLoaderRoute: typeof EventRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/bokning': {
-      id: '/bokning'
-      path: '/bokning'
-      fullPath: '/bokning'
-      preLoaderRoute: typeof BokningRouteImport
+    '/matchningar': {
+      id: '/matchningar'
+      path: '/matchningar'
+      fullPath: '/matchningar'
+      preLoaderRoute: typeof MatchningarRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/feedback': {
-      id: '/feedback'
-      path: '/feedback'
-      fullPath: '/feedback'
-      preLoaderRoute: typeof FeedbackRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/profiler': {
-      id: '/profiler'
-      path: '/profiler'
-      fullPath: '/profiler'
-      preLoaderRoute: typeof ProfilerRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/program': {
-      id: '/program'
-      path: '/program'
-      fullPath: '/program'
-      preLoaderRoute: typeof ProgramRouteImport
+    '/profil': {
+      id: '/profil'
+      path: '/profil'
+      fullPath: '/profil'
+      preLoaderRoute: typeof ProfilRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -146,11 +104,9 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  AssistentRoute: AssistentRoute,
-  BokningRoute: BokningRoute,
-  FeedbackRoute: FeedbackRoute,
-  ProfilerRoute: ProfilerRoute,
-  ProgramRoute: ProgramRoute,
+  EventRoute: EventRoute,
+  MatchningarRoute: MatchningarRoute,
+  ProfilRoute: ProfilRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

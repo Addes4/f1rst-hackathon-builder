@@ -12,6 +12,16 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { KontaktbankenProvider } from "../lib/kontaktbanken-store";
+
+const NAV_ITEMS = [
+  { to: "/", label: "Fördelning" },
+  { to: "/kontroller", label: "Kontroller" },
+  { to: "/aterbud", label: "Återbud" },
+  { to: "/erbjud-tid", label: "Erbjud tid" },
+  { to: "/boka", label: "Boka" },
+  { to: "/regler", label: "Regler" },
+] as const;
 
 function NotFoundComponent() {
   return (
@@ -75,22 +85,31 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   head: () => ({
-    // Replace these placeholders with the app's name and description when first building the app.
-    // Each content route, / included, must still set its own head(). Never add og:image or
-    // twitter:image here: every page without its own would inherit the root's preview image.
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Lovable App" },
-      { name: "description", content: "Lovable Generated Project" },
-      { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Lovable App" },
-      { property: "og:description", content: "Lovable Generated Project" },
+      { title: "Kontaktbanken" },
+      {
+        name: "description",
+        content:
+          "Kontaktbanken ger unga utan kontakter i arbetslivet tillgång till medarbetares tid med tydliga regler och trygghet för minderåriga.",
+      },
+      { property: "og:title", content: "Kontaktbanken" },
+      {
+        property: "og:description",
+        content:
+          "Kontaktbanken ger unga utan kontakter i arbetslivet tillgång till medarbetares tid med tydliga regler och trygghet för minderåriga.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@Lovable" },
     ],
     links: [
+      { rel: "preconnect", href: "https://fonts.googleapis.com" },
+      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@500;700&display=swap",
+      },
       {
         rel: "stylesheet",
         href: appCss,
@@ -106,7 +125,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="sv">
       <head>
         <HeadContent />
       </head>
@@ -123,8 +142,47 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <Outlet />
+      <KontaktbankenProvider>
+        <div className="min-h-screen bg-background text-foreground">
+          <a href="#huvudinnehall" className="skip-link">
+            Hoppa till huvudinnehåll
+          </a>
+          <header className="sticky top-0 z-30 border-b border-border bg-background/95 backdrop-blur-sm">
+            <div className="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-4 sm:px-6 lg:flex-row lg:items-center lg:justify-between">
+              <Link
+                to="/"
+                className="inline-flex items-baseline gap-2.5 text-xl font-bold tracking-tight text-foreground"
+              >
+                <span>Kontaktbanken</span>
+                <span className="text-sm font-normal text-muted-foreground">Mars</span>
+              </Link>
+              <nav aria-label="Huvudmeny" className="-mx-1 flex flex-wrap gap-1.5">
+                {NAV_ITEMS.map((item) => (
+                  <Link
+                    key={item.to}
+                    to={item.to}
+                    activeOptions={{ exact: item.to === "/" }}
+                    activeProps={{
+                      "aria-current": "page",
+                      className:
+                        "rounded-lg bg-primary px-3.5 py-2 text-base font-bold text-primary-foreground",
+                    }}
+                    inactiveProps={{
+                      className:
+                        "rounded-lg px-3.5 py-2 text-base font-medium text-foreground transition-colors hover:bg-secondary",
+                    }}
+                  >
+                    {item.label}
+                  </Link>
+                ))}
+              </nav>
+            </div>
+          </header>
+          <main id="huvudinnehall" className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
+            <Outlet />
+          </main>
+        </div>
+      </KontaktbankenProvider>
     </QueryClientProvider>
   );
 }
